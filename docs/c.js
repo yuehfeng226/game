@@ -733,11 +733,9 @@
     line: '<svg width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="9" fill="#06C755"/><path d="M19 9C12.9 9 8 13 8 17.9c0 4.4 3.9 8.1 9.2 8.8.4.1.8.3.9.6.1.3.1.8 0 1.2l-.2 1.2c-.1.4-.3 1.5 1.3.8 1.6-.7 8.5-5 11.6-8.6C32.9 19.6 30 9 19 9z" fill="#fff"/><text x="19" y="20.4" text-anchor="middle" fill="#06C755" font-family="-apple-system,sans-serif" font-weight="900" font-size="7.5">LINE</text></svg>',
     sms: '<svg width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="9" fill="#34C759"/><path d="M19 9.5c-5.8 0-10.5 3.9-10.5 8.7 0 2.7 1.5 5.1 3.8 6.7-.2 1.4-.9 2.7-1.6 3.5 1.9-.1 3.8-.8 5.2-1.7 1 .2 2 .4 3.1.4 5.8 0 10.5-3.9 10.5-8.7S24.8 9.5 19 9.5z" fill="#fff"/></svg>',
     findMy: '<svg width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="9" fill="#1C1C1E"/><circle cx="19" cy="19" r="13.5" fill="#30D158" opacity="0.28"/><circle cx="19" cy="19" r="9.5" fill="#30D158" opacity="0.55"/><path d="M19 19 L28 9 A14 14 0 0 1 32 19 Z" fill="#0A84FF" opacity="0.5"/><circle cx="19" cy="19" r="4.5" fill="#0A84FF" stroke="#fff" stroke-width="1.8"/></svg>',
-    airdrop: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#0A84FF" stroke-width="2.4" stroke-linecap="round"><path d="M8.5 24.5a12.5 12.5 0 1 1 19 0"/><path d="M11.8 21.8a8.2 8.2 0 1 1 12.4 0"/><path d="M15 19.2a4.2 4.2 0 1 1 6 0"/><circle cx="18" cy="18" r="2.2" fill="#0A84FF" stroke="none"/></svg>',
-    airpods: '<svg width="36" height="24" viewBox="0 0 44 28" fill="#fff"><rect x="4" y="4" width="11" height="10" rx="5"/><rect x="11" y="10" width="4" height="14" rx="2"/><circle cx="8" cy="9" r="1.5" fill="#1c1c1e"/><rect x="29" y="4" width="11" height="10" rx="5"/><rect x="29" y="10" width="4" height="14" rx="2"/><circle cx="36" cy="9" r="1.5" fill="#1c1c1e"/></svg>',
+    airpods: '<svg width="40" height="26" viewBox="0 0 40 26" fill="#f5f5f7"><g><ellipse cx="11" cy="8.5" rx="6.6" ry="6.2"/><rect x="11.2" y="8" width="4.6" height="16.5" rx="2.3"/><ellipse cx="7" cy="10" rx="2.3" ry="2.7" fill="#9ca3af"/></g><g transform="translate(40 0) scale(-1 1)"><ellipse cx="11" cy="8.5" rx="6.6" ry="6.2"/><rect x="11.2" y="8" width="4.6" height="16.5" rx="2.3"/><ellipse cx="7" cy="10" rx="2.3" ry="2.7" fill="#9ca3af"/></g></svg>',
     recaptcha: '<svg width="28" height="28" viewBox="0 0 32 32"><path d="M16 4a12 12 0 0 1 10.4 6H22l5.8 5.2L30 7.6l-2.1 1.6A14 14 0 0 0 16 2z" fill="#1C3AA9"/><path d="M28 16a12 12 0 0 1-12 12v-4a8 8 0 0 0 8-8z" fill="#4285F4"/><path d="M4 16a12 12 0 0 0 12 12l-1-4a8 8 0 0 1-7-8h3.5L6.2 10.5 1 16z" fill="#ABABAB"/></svg>',
     sadTab: '<svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="#5f6368" stroke-width="2.5" stroke-linejoin="round"><path d="M8 6h22l10 10v26H8z"/><path d="M30 6v10h10"/><circle cx="18" cy="24" r="1.6" fill="#5f6368"/><circle cx="29" cy="24" r="1.6" fill="#5f6368"/><path d="M17 34c2-2.6 10-2.6 12 0" stroke-linecap="round"/></svg>',
-    battery1: '<svg width="24" height="12" viewBox="0 0 26 12" fill="none"><rect x="1" y="1" width="21" height="10" rx="2.5" stroke="#ff453a" stroke-width="1.4"/><rect x="3" y="3" width="2.8" height="6" rx="1" fill="#ff453a"/><path d="M24 4v4" stroke="#ff453a" stroke-width="1.8" stroke-linecap="round"/></svg>',
     wifi: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor" stroke="none"/></svg>',
     bt: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11L12 22V2l5.5 4.5-11 11"/></svg>',
     plane: '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>',
@@ -1393,64 +1391,75 @@
     addTimeout(function () { state.reverseTouch = false; }, 9000);
   }
 
-  function fxDynamicIsland() {
-    var modes = [
-      {
-        html:
-          '<div style="display:flex;align-items:center;gap:9px;">' +
-            '<div class="di-art" style="background:#06c167;font-size:11px;font-weight:900;color:#000;">Uber</div>' +
-            '<div style="text-align:left;line-height:1.2;"><div style="font-size:12.5px;font-weight:700;">外送員距離 80m</div><div style="font-size:10.5px;color:#86efac;">餐點：這題的提示</div></div>' +
-          '</div>' +
-          '<span style="color:#30d158;font-size:12px;font-weight:800;">1 分鐘</span>'
-      },
-      {
-        html:
-          '<div style="display:flex;align-items:center;gap:9px;">' +
-            '<div class="di-art"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>' +
-            '<div style="text-align:left;line-height:1.2;"><div style="font-size:12.5px;font-weight:700;">猜不出來.mp3</div><div style="font-size:10.5px;color:#a1a1aa;">隔壁已經舉手</div></div>' +
-          '</div>' +
-          '<div class="p-eq"><span></span><span></span><span></span><span></span></div>'
-      },
-      {
-        html:
-          '<div style="display:flex;align-items:center;gap:9px;">' +
-            '<div class="di-art" style="background:#ff9f0a;color:#000;font-weight:900;font-size:11px;">⏱</div>' +
-            '<span style="font-size:12.5px;font-weight:700;">計時器進行中</span>' +
-          '</div>' +
-          '<span style="color:#ff9f0a;font-family:ui-monospace,monospace;font-size:13px;font-weight:800;">00:09</span>'
-      }
-    ];
-    var m = pickOne(modes);
+  // Dynamic Island: grows out of the camera pill, holds, then shrinks back into it.
+  function showIsland(variant, html, holdMs) {
+    var old = fxRoot.querySelector(".di");
+    if (old) old.remove();
     var el = document.createElement("div");
-    el.className = "p-island";
-    el.innerHTML = m.html;
+    el.className = "di di-" + variant;
+    el.innerHTML = html;
     fxRoot.appendChild(el);
-    requestAnimationFrame(function () { el.classList.add("is-open"); });
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { el.classList.add("is-open"); });
+    });
     addTimeout(function () {
       el.classList.remove("is-open");
-      setTimeout(function () { if (el.parentNode) el.remove(); }, 340);
-    }, 4200);
+      setTimeout(function () { if (el.parentNode) el.remove(); }, 560);
+    }, holdMs);
+    return el;
+  }
+
+  function fxDynamicIsland() {
+    var modes = [
+      '<div class="di-art" style="background:#06c167;color:#000;">Uber</div>' +
+      '<div><div class="di-title">外送員即將抵達</div><div class="di-sub">餐點：這題的提示</div></div>' +
+      '<div class="di-trail" style="color:#30d158;">1 分鐘</div>' +
+      '<div class="di-progress"><span style="width:82%;background:#30d158;"></span></div>',
+
+      '<div class="di-art" style="background:linear-gradient(135deg,#fb7185,#8b5cf6);">♪</div>' +
+      '<div><div class="di-title">猜不出來</div><div class="di-sub">隔壁已經舉手</div></div>' +
+      '<div class="di-trail"><div class="p-eq"><span></span><span></span><span></span><span></span></div></div>' +
+      '<div class="di-progress"><span style="width:37%;"></span></div>',
+
+      '<div class="di-art" style="background:#ff9f0a;color:#000;">⏱</div>' +
+      '<div><div class="di-title">計時器</div></div>' +
+      '<div class="di-trail" style="color:#ff9f0a;">0:09</div>'
+    ];
+    showIsland("live", pickOne(modes), 4200);
   }
 
   function fxControlCenter() {
     if (tryBlockWithShield("control_center")) return;
+    var ICON = {
+      lock: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M17 2.5v3.8h-3.8"/><rect x="9" y="11" width="6" height="5" rx="1" fill="currentColor"/><path d="M10.3 11V9.6a1.7 1.7 0 0 1 3.4 0V11"/></svg>',
+      mirror: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="13" height="10" rx="2"/><rect x="8" y="10" width="13" height="10" rx="2" fill="rgba(0,0,0,0.25)"/></svg>',
+      moon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>',
+      torch: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10v4l-2.5 4v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V10L7 6z"/></svg>',
+      timer: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M10 2h4"/></svg>',
+      calc: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="3" width="16" height="18" rx="3"/><g fill="rgba(0,0,0,0.55)"><rect x="7" y="6" width="10" height="3" rx="1"/><circle cx="8.5" cy="13" r="1.2"/><circle cx="12" cy="13" r="1.2"/><circle cx="15.5" cy="13" r="1.2"/><circle cx="8.5" cy="17" r="1.2"/><circle cx="12" cy="17" r="1.2"/><circle cx="15.5" cy="17" r="1.2"/></g></svg>',
+      camera: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h3l1.6-2.2A2 2 0 0 1 10.2 4h3.6a2 2 0 0 1 1.6.8L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="3.6" fill="rgba(0,0,0,0.45)"/></svg>'
+    };
     var el = document.createElement("div");
     el.className = "p-cc-sheet";
     el.innerHTML =
-      '<div class="cc-layout">' +
-        '<div class="cc-box cc-conn-grid">' +
-          '<div class="cc-circle">' + BRAND_SVG.plane + '</div>' +
-          '<div class="cc-circle green">' + BRAND_SVG.cell + '</div>' +
-          '<div class="cc-circle blue">' + BRAND_SVG.wifi + '</div>' +
-          '<div class="cc-circle blue">' + BRAND_SVG.bt + '</div>' +
+      '<div class="cc-grid">' +
+        '<div class="cc-mod cc-conn">' +
+          '<span class="cc-btn on-orange">' + BRAND_SVG.plane + '</span>' +
+          '<span class="cc-btn on-green">' + BRAND_SVG.cell + '</span>' +
+          '<span class="cc-btn on-blue">' + BRAND_SVG.wifi + '</span>' +
+          '<span class="cc-btn on-blue">' + BRAND_SVG.bt + '</span>' +
         '</div>' +
-        '<div class="cc-sliders">' +
-          '<div class="cc-vslider"><div class="cc-vslider-fill" style="height:76%;"></div><div class="cc-vslider-icon">' + BRAND_SVG.sun + '</div></div>' +
-          '<div class="cc-vslider"><div class="cc-vslider-fill" style="height:48%;"></div><div class="cc-vslider-icon">' + BRAND_SVG.vol + '</div></div>' +
-        '</div>' +
-      '</div>' +
-      '<div style="text-align:center;font-size:11.5px;color:rgba(255,255,255,0.55);margin-top:12px;">誤觸控制中心・點擊或上滑收起</div>' +
-      '<div class="p-cc-handle"></div>';
+        '<div class="cc-mod cc-media"><div class="cc-media-art">♪</div><div class="cc-media-title">未在播放</div><div class="cc-media-ctrl">⏮ ▶ ⏭</div></div>' +
+        '<span class="cc-mod cc-round">' + ICON.lock + '</span>' +
+        '<span class="cc-mod cc-round">' + ICON.mirror + '</span>' +
+        '<div class="cc-mod cc-slider" style="--lvl:76%;">' + BRAND_SVG.sun + '</div>' +
+        '<div class="cc-mod cc-slider" style="--lvl:48%;">' + BRAND_SVG.vol + '</div>' +
+        '<div class="cc-mod cc-focus">' + ICON.moon + '<span>專注模式</span></div>' +
+        '<span class="cc-mod cc-round">' + ICON.torch + '</span>' +
+        '<span class="cc-mod cc-round">' + ICON.timer + '</span>' +
+        '<span class="cc-mod cc-round">' + ICON.calc + '</span>' +
+        '<span class="cc-mod cc-round">' + ICON.camera + '</span>' +
+      '</div>';
     fxRoot.appendChild(el);
     requestAnimationFrame(function () { el.classList.add("is-open"); });
     var startY = 0;
@@ -2395,53 +2404,35 @@
     }, { passive: true });
   }
 
+  // On Dynamic Island iPhones Face ID plays inside the island and shakes "no" on failure.
   function fxFaceIdFail() {
-    var old = fxRoot.querySelector(".faceid-box");
-    if (old) old.remove();
-    var el = document.createElement("div");
-    el.className = "faceid-box";
-    el.innerHTML =
-      '<svg class="faceid-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">' +
+    var el = showIsland("faceid",
+      '<svg class="di-faceid-glyph" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">' +
         '<path d="M18 8H12a4 4 0 0 0-4 4v6M46 8h6a4 4 0 0 1 4 4v6M18 56H12a4 4 0 0 1-4-4v-6M46 56h6a4 4 0 0 0 4-4v-6"/>' +
-        '<path d="M23 24v4M41 24v4M32 24v10h-2M24 41c2.5 3 13.5 3 16 0"/>' +
-      '</svg>' +
-      '<div class="faceid-title" id="fidTitle">Face ID</div>' +
-      '<div class="faceid-sub" id="fidSub">正在辨識臉部...</div>';
-    fxRoot.appendChild(el);
-
+        '<path d="M23 24v4M41 24v4M32 24v10h-2"/>' +
+        '<path class="di-faceid-mouth" d="M24 41c2.5 3 13.5 3 16 0"/>' +
+      '</svg>', 2600);
     addTimeout(function () {
       if (!el.parentNode) return;
       el.classList.add("is-fail");
-      el.querySelector("#fidTitle").textContent = "Face ID 無法辨識";
-      el.querySelector("#fidTitle").style.color = "#ff453a";
-      el.querySelector("#fidSub").textContent = "（眉頭太深鎖，請放鬆表情）";
+      el.querySelector(".di-faceid-mouth").setAttribute("d", "M25 42h14");
       if (navigator.vibrate) navigator.vibrate([50, 40, 50]);
-    }, 1050);
-
-    addTimeout(function () {
-      if (el.parentNode) el.remove();
-    }, 2900);
+    }, 1150);
   }
 
   /* =====================================================================
      11D. MODERN MOBILE DISTRACTIONS
      ===================================================================== */
-  // 1. Apple Intelligence 4-edge rainbow glow + Siri orb
+  // 1. Apple Intelligence Siri: rainbow edge glow + screen squeeze
   function nAppleIntel() {
     var glow = document.createElement("div");
     glow.className = "n-ai-glow";
-    var bar = document.createElement("div");
-    bar.className = "n-siri-bar";
-    bar.style.display = "flex";
-    bar.style.alignItems = "center";
-    bar.style.gap = "10px";
-    bar.innerHTML = '<div class="siri-orb"></div><span>Siri：「你剛剛說的是火星嗎？」</span>';
+    glow.innerHTML = '<i></i><span><i></i></span>';
     fxRoot.appendChild(glow);
-    fxRoot.appendChild(bar);
-    addTimeout(function () {
-      if (glow.parentNode) glow.remove();
-      if (bar.parentNode) bar.remove();
-    }, 5500);
+    appEl.classList.add("n-siri-squeeze");
+    addTimeout(function () { appEl.classList.remove("n-siri-squeeze"); }, 700);
+    addTimeout(function () { glow.classList.add("is-out"); }, 3400);
+    addTimeout(function () { if (glow.parentNode) glow.remove(); }, 3900);
   }
 
   // 2. AI Content Policy Blur Box
@@ -2466,14 +2457,11 @@
     var el = document.createElement("div");
     el.className = "n-icloud-wrap";
     el.innerHTML =
-      '<div class="n-icloud-ring" style="border:none;animation:none;width:36px;height:36px;">' +
-        '<svg viewBox="0 0 36 36" width="36" height="36">' +
-          '<circle cx="18" cy="18" r="15" fill="rgba(0,0,0,0.45)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>' +
-          '<circle cx="18" cy="18" r="10" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="63" stroke-dashoffset="42" transform="rotate(-90 18 18)" style="animation:spin 1.1s linear infinite;transform-origin:18px 18px;"/>' +
-        '</svg>' +
-      '</div>';
-    addCardMicroEl(el, 6000);
-    showToast("正在從 iCloud 照片下載原始影像...", "", 2200);
+      '<svg viewBox="0 0 24 24">' +
+        '<circle cx="12" cy="12" r="10" fill="rgba(0,0,0,0.25)" stroke="#fff" stroke-width="1.6"/>' +
+        '<circle class="n-icloud-pie" cx="12" cy="12" r="4.25" fill="none" stroke="#fff" stroke-width="8.5" transform="rotate(-90 12 12)"/>' +
+      '</svg>';
+    addCardMicroEl(el, 4600);
   }
 
   // 8. Apple Find My Left Behind (authentic iOS Find My banner)
@@ -2487,27 +2475,27 @@
     el.className = "n-pay-sheet";
     el.innerHTML =
       '<div class="ap-header">' +
-        '<div style="display:flex;align-items:center;gap:4px;font-size:19px;font-weight:600;letter-spacing:-0.02em;">' + BRAND_SVG.apple + '<span>Pay</span></div>' +
-        '<button type="button" class="ap-close-x" id="apClose">✕</button>' +
+        '<div class="ap-logo">' + BRAND_SVG.apple + '<span>Pay</span></div>' +
+        '<button type="button" class="ap-close-x" id="apClose" aria-label="關閉">✕</button>' +
       '</div>' +
-      '<div class="ap-row" id="apCard" style="cursor:pointer;">' +
-        '<div style="display:flex;align-items:center;gap:10px;">' +
-          '<div style="width:42px;height:28px;border-radius:5px;background:linear-gradient(135deg,#475569,#0f172a);border:0.5px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;">VISA</div>' +
-          '<div><div style="font-weight:600;">Welfare Titanium</div><div style="font-size:12px;color:#9ca3af;">•••• 8787</div></div>' +
-        '</div>' +
-        '<span style="color:#9ca3af;">›</span>' +
+      '<div class="ap-card" id="apCard">' +
+        '<div class="ap-card-art">VISA</div>' +
+        '<div class="ap-card-txt">Welfare Titanium<small>•••• 8787</small></div>' +
+        '<span class="ap-chev">›</span>' +
       '</div>' +
-      '<div class="ap-row">' +
-        '<span style="color:#9ca3af;">支付 猜國家急救站</span>' +
-        '<span style="font-size:18px;font-weight:700;">NT$50</span>' +
-      '</div>' +
-      '<div class="ap-sidebtn-hint" id="apMsg">' +
-        '<div class="ap-ring-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2.2"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="19" y1="7" x2="19" y2="11"/></svg></div>' +
-        '<span>連按兩下側邊按鈕以付款</span>' +
-      '</div>';
+      '<div class="ap-total"><span>支付 猜國家急救站</span><b>NT$50</b></div>' +
+      '<div class="ap-confirm" id="apMsg"><span class="ap-side-icon"></span><span>使用側邊按鈕確認</span></div>';
+    var hint = document.createElement("div");
+    hint.className = "ap-side-hint";
+    hint.innerHTML = "按兩下<br>來付款";
     fxRoot.appendChild(el);
+    fxRoot.appendChild(hint);
     requestAnimationFrame(function () { el.classList.add("is-open"); });
-    function closePay() { el.classList.remove("is-open"); setTimeout(function () { if (el.parentNode) el.remove(); }, 340); }
+    function closePay() {
+      el.classList.remove("is-open");
+      if (hint.parentNode) hint.remove();
+      setTimeout(function () { if (el.parentNode) el.remove(); }, 380);
+    }
     el.querySelector("#apClose").addEventListener("click", closePay);
     el.querySelector("#apCard").addEventListener("click", function () {
       el.querySelector("#apMsg").innerHTML = '<span style="color:#ff453a;">交易失敗：餘額不足（免費讓你繼續刮）</span>';
@@ -2525,15 +2513,9 @@
   function nNameDrop() {
     var el = document.createElement("div");
     el.className = "n-namedrop";
-    el.innerHTML =
-      '<div style="font-size:17px;font-weight:700;letter-spacing:0.02em;">NameDrop</div>' +
-      '<div style="font-size:13px;margin-top:4px;opacity:0.92;" id="ndSub">正在與鄰近 iPhone 分享答案...</div>';
     fxRoot.appendChild(el);
     if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
-    addTimeout(function () {
-      if (el.parentNode) el.querySelector("#ndSub").textContent = "無法共享：隔壁的 iPhone 也猜不出來";
-    }, 1800);
-    addTimeout(function () { if (el.parentNode) el.remove(); }, 5000);
+    addTimeout(function () { if (el.parentNode) el.remove(); }, 2700);
   }
 
   // 18. Authentic Google Lens 4-Corner Brackets
@@ -2732,7 +2714,7 @@
   function mBattery() {
     var el = document.createElement("div");
     el.className = "m-battery";
-    el.innerHTML = BRAND_SVG.battery1 + '<span>1%</span>';
+    el.innerHTML = '<span class="m-battery-body"><span class="m-battery-level"></span><b>1</b></span><span class="m-battery-cap"></span>';
     addCardMicroEl(el, 7500);
   }
 
@@ -2806,12 +2788,16 @@
     }
   }
 
-  // 12. 假螢幕錄影紅點
+  // 12. 螢幕錄影（Dynamic Island 紅點＋計時）
   function mRecDot() {
-    var el = document.createElement("div");
-    el.className = "m-rec";
-    el.innerHTML = '<span class="m-rec-dot"></span>REC 正在錄製你的困惑表情...';
-    addCardMicroEl(el, 8000);
+    var el = showIsland("rec", '<span class="di-rec-dot"></span><span class="di-rec-time">0:00</span>', 7000);
+    var timeEl = el.querySelector(".di-rec-time");
+    var t0 = performance.now();
+    var iv = setInterval(function () {
+      if (!el.parentNode) { clearInterval(iv); return; }
+      var s = Math.floor((performance.now() - t0) / 1000);
+      timeEl.textContent = "0:" + (s < 10 ? "0" : "") + s;
+    }, 250);
   }
 
   // 13. 浮誇愛心／星星刮痕尾跡
@@ -2827,13 +2813,17 @@
     addCardMicroEl(el, 1300);
   }
 
-  // 16. 局部「機密／🔞」小馬賽克貼紙
+  // 16. 局部像素馬賽克
   function mMosaic() {
     var el = document.createElement("div");
     el.className = "m-mosaic-tag";
-    el.textContent = pickOne(["🔞 機密線索", "🚧 施工遮擋", "🔒 會員限定"]);
-    el.style.left = (15 + Math.random() * 45) + "%";
-    el.style.top = (20 + Math.random() * 50) + "%";
+    var cells = "";
+    for (var i = 0; i < 36; i++) {
+      cells += '<i style="background:hsl(' + Math.floor(Math.random() * 360) + ',18%,' + (38 + Math.floor(Math.random() * 30)) + '%);"></i>';
+    }
+    el.innerHTML = cells;
+    el.style.left = (12 + Math.random() * 50) + "%";
+    el.style.top = (18 + Math.random() * 50) + "%";
     addCardMicroEl(el, 7500);
   }
 
@@ -2868,17 +2858,12 @@
     el.className = "fx-backdrop ios-backdrop";
     el.innerHTML =
       '<div class="airdrop-card">' +
-        '<div style="padding:16px 16px 0;display:flex;flex-direction:column;align-items:center;gap:4px;">' +
-          BRAND_SVG.airdrop +
-          '<div style="font-size:16px;font-weight:700;">AirDrop</div>' +
-          '<div style="font-size:13px;color:rgba(255,255,255,0.76);">「陌生人的 iPhone」想分享一張照片</div>' +
-        '</div>' +
-        '<div class="airdrop-preview">' +
-          '<span style="position:relative;z-index:2;font-size:13px;font-weight:800;letter-spacing:0.08em;color:#fff;background:rgba(0,0,0,0.45);padding:4px 10px;border-radius:6px;">標準答案_絕密.jpg</span>' +
-        '</div>' +
+        '<div class="airdrop-preview"><span>標準答案_絕密.jpg</span></div>' +
+        '<div class="airdrop-title">AirDrop</div>' +
+        '<div class="airdrop-msg">「陌生人的 iPhone」想分享一張照片</div>' +
         '<div class="airdrop-actions">' +
-          '<button type="button" class="airdrop-btn" id="adDecline" style="font-weight:400;">拒絕</button>' +
-          '<button type="button" class="airdrop-btn" id="adAccept">接受</button>' +
+          '<button type="button" class="airdrop-btn" id="adDecline">拒絕</button>' +
+          '<button type="button" class="airdrop-btn is-primary" id="adAccept">接受</button>' +
         '</div>' +
       '</div>';
     fxRoot.appendChild(el);
@@ -2892,48 +2877,45 @@
   }
 
   // 27. 假自動截圖閃光
+  // Thumbnail is drawn from the real layers, so it shows exactly what is on screen.
   function mFakeScreenshot() {
     var flash = document.createElement("div");
     flash.className = "m-flash";
     fxRoot.appendChild(flash);
-    setTimeout(function () { if (flash.parentNode) flash.remove(); }, 280);
-    var thumb = document.createElement("div");
-    thumb.className = "m-shot-thumb";
-    thumb.innerHTML = '<div style="height:56px;border-radius:6px;background:linear-gradient(135deg,#1e293b,#475569);margin-bottom:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;">截圖預覽</div>已儲存猶豫畫面';
-    fxRoot.appendChild(thumb);
-    addTimeout(function () { if (thumb.parentNode) thumb.remove(); }, 2800);
+    setTimeout(function () { if (flash.parentNode) flash.remove(); }, 320);
+    var r = cardStage.getBoundingClientRect();
+    var shot = document.createElement("canvas");
+    shot.className = "m-shot-thumb";
+    shot.width = 200;
+    shot.height = Math.round(200 * r.height / r.width);
+    var ctx = shot.getContext("2d");
+    try {
+      ctx.drawImage(photoLayer, 0, 0, shot.width, shot.height);
+      if (goldCanvas.style.display !== "none") ctx.drawImage(goldCanvas, 0, 0, shot.width, shot.height);
+      ctx.drawImage(silverCanvas, 0, 0, shot.width, shot.height);
+    } catch (_) {}
+    fxRoot.appendChild(shot);
+    addTimeout(function () { shot.classList.add("is-out"); }, 3600);
+    addTimeout(function () { if (shot.parentNode) shot.remove(); }, 4100);
   }
 
-  // 28. Authentic iOS AirPods Pro Connected Banner
+  // 28. AirPods connected (Dynamic Island)
   function mAirPods() {
-    var el = document.createElement("div");
-    el.className = "airpods-pill";
-    el.innerHTML =
+    showIsland("airpods",
       BRAND_SVG.airpods +
-      '<div style="text-align:left;line-height:1.25;">' +
-        '<div style="font-size:13.5px;font-weight:700;">隔壁同學的 AirPods Pro</div>' +
-        '<div style="font-size:11.5px;color:#9ca3af;">已連線</div>' +
-      '</div>' +
-      '<svg width="26" height="26" viewBox="0 0 28 28">' +
-        '<circle cx="14" cy="14" r="11" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2.5"/>' +
-        '<circle cx="14" cy="14" r="11" fill="none" stroke="#30d158" stroke-width="2.5" stroke-dasharray="69" stroke-dashoffset="5" transform="rotate(-90 14 14)"/>' +
-        '<text x="14" y="17.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="700">96</text>' +
-      '</svg>';
-    fxRoot.appendChild(el);
-    requestAnimationFrame(function () { el.classList.add("is-visible"); });
-    addTimeout(function () {
-      el.classList.remove("is-visible");
-      setTimeout(function () { if (el.parentNode) el.remove(); }, 360);
-    }, 3400);
+      '<svg class="di-ring" viewBox="0 0 28 28">' +
+        '<circle cx="14" cy="14" r="11.5" fill="none" stroke="rgba(48,209,88,0.25)" stroke-width="3"/>' +
+        '<circle cx="14" cy="14" r="11.5" fill="none" stroke="#30d158" stroke-width="3" stroke-linecap="round" stroke-dasharray="72.3" stroke-dashoffset="2.9" transform="rotate(-90 14 14)"/>' +
+      '</svg>', 3200);
   }
 
   // 29. Authentic iOS Left-Edge Volume HUD
   function mFakeVolume() {
     var el = document.createElement("div");
-    el.className = "m-vol-wrap";
-    el.innerHTML = '<div class="m-vol-track"><div class="m-vol-fill"></div></div>';
+    el.className = "m-vol";
+    el.innerHTML = '<div class="m-vol-fill"></div>';
     fxRoot.appendChild(el);
-    addTimeout(function () { if (el.parentNode) el.remove(); }, 2500);
+    addTimeout(function () { if (el.parentNode) el.remove(); }, 2600);
   }
 
   // 31. Authentic Apple MagSafe Charging Ring (blocks scratching until animation ends)
@@ -2956,7 +2938,7 @@
         '</svg>' +
         BRAND_SVG.bolt +
       '</div>' +
-      '<div class="m-magsafe-text">' + pct + '% 已充電</div>';
+      '<div class="m-magsafe-text">' + pct + '%</div>';
     fxRoot.appendChild(el);
     if (navigator.vibrate) navigator.vibrate([25, 45, 25]);
     addTimeout(function () {
