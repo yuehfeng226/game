@@ -344,8 +344,6 @@
     genzTimer: null,
     englishOnlyUntil: 0,
     englishRejectedOnce: false,
-    touchOffsetX: 0,
-    touchOffsetY: 0,
     reverseTouch: false,
     flashlightEl: null,
     frostEl: null,
@@ -447,8 +445,8 @@
     var rect = silverCanvas.getBoundingClientRect();
     var scaleX = CANVAS_W / rect.width;
     var scaleY = CANVAS_H / rect.height;
-    var x = (e.clientX - rect.left) * scaleX + state.touchOffsetX;
-    var y = (e.clientY - rect.top) * scaleY + state.touchOffsetY;
+    var x = (e.clientX - rect.left) * scaleX;
+    var y = (e.clientY - rect.top) * scaleY;
     if (state.reverseTouch) x = CANVAS_W - x;
     return { x: x, y: y };
   }
@@ -726,15 +724,10 @@
     line: '<svg width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="9" fill="#06C755"/><path d="M19 9C12.9 9 8 13 8 17.9c0 4.4 3.9 8.1 9.2 8.8.4.1.8.3.9.6.1.3.1.8 0 1.2l-.2 1.2c-.1.4-.3 1.5 1.3.8 1.6-.7 8.5-5 11.6-8.6C32.9 19.6 30 9 19 9z" fill="#fff"/><text x="19" y="20.4" text-anchor="middle" fill="#06C755" font-family="-apple-system,sans-serif" font-weight="900" font-size="7.5">LINE</text></svg>',
     sms: '<svg width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="9" fill="#34C759"/><path d="M19 9.5c-5.8 0-10.5 3.9-10.5 8.7 0 2.7 1.5 5.1 3.8 6.7-.2 1.4-.9 2.7-1.6 3.5 1.9-.1 3.8-.8 5.2-1.7 1 .2 2 .4 3.1.4 5.8 0 10.5-3.9 10.5-8.7S24.8 9.5 19 9.5z" fill="#fff"/></svg>',
     findMy: '<svg width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="9" fill="#1C1C1E"/><circle cx="19" cy="19" r="13.5" fill="#30D158" opacity="0.28"/><circle cx="19" cy="19" r="9.5" fill="#30D158" opacity="0.55"/><path d="M19 19 L28 9 A14 14 0 0 1 32 19 Z" fill="#0A84FF" opacity="0.5"/><circle cx="19" cy="19" r="4.5" fill="#0A84FF" stroke="#fff" stroke-width="1.8"/></svg>',
-    threads: '<svg width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="9" fill="#000"/><text x="19" y="25.5" text-anchor="middle" fill="#fff" font-family="-apple-system,sans-serif" font-weight="700" font-size="22">@</text></svg>',
-    uberEats: '<svg width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="9" fill="#000"/><text x="19" y="17" text-anchor="middle" fill="#fff" font-family="-apple-system,sans-serif" font-weight="800" font-size="9.5">Uber</text><text x="19" y="27.5" text-anchor="middle" fill="#06C167" font-family="-apple-system,sans-serif" font-weight="800" font-size="10">Eats</text></svg>',
     airdrop: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#0A84FF" stroke-width="2.4" stroke-linecap="round"><path d="M8.5 24.5a12.5 12.5 0 1 1 19 0"/><path d="M11.8 21.8a8.2 8.2 0 1 1 12.4 0"/><path d="M15 19.2a4.2 4.2 0 1 1 6 0"/><circle cx="18" cy="18" r="2.2" fill="#0A84FF" stroke="none"/></svg>',
     airpods: '<svg width="36" height="24" viewBox="0 0 44 28" fill="#fff"><rect x="4" y="4" width="11" height="10" rx="5"/><rect x="11" y="10" width="4" height="14" rx="2"/><circle cx="8" cy="9" r="1.5" fill="#1c1c1e"/><rect x="29" y="4" width="11" height="10" rx="5"/><rect x="29" y="10" width="4" height="14" rx="2"/><circle cx="36" cy="9" r="1.5" fill="#1c1c1e"/></svg>',
-    claude: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.6 6.4 5.2-4-2.7 6 6.2 1.6-6.2 1.6 2.7 6-5.2-4L12 22l-1.6-6.4-5.2 4 2.7-6L1.7 12l6.2-1.6-2.7-6 5.2 4z"/></svg>',
     recaptcha: '<svg width="28" height="28" viewBox="0 0 32 32"><path d="M16 4a12 12 0 0 1 10.4 6H22l5.8 5.2L30 7.6l-2.1 1.6A14 14 0 0 0 16 2z" fill="#1C3AA9"/><path d="M28 16a12 12 0 0 1-12 12v-4a8 8 0 0 0 8-8z" fill="#4285F4"/><path d="M4 16a12 12 0 0 0 12 12l-1-4a8 8 0 0 1-7-8h3.5L6.2 10.5 1 16z" fill="#ABABAB"/></svg>',
     sadTab: '<svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="#5f6368" stroke-width="2.5" stroke-linejoin="round"><path d="M8 6h22l10 10v26H8z"/><path d="M30 6v10h10"/><circle cx="18" cy="24" r="1.6" fill="#5f6368"/><circle cx="29" cy="24" r="1.6" fill="#5f6368"/><path d="M17 34c2-2.6 10-2.6 12 0" stroke-linecap="round"/></svg>',
-    turnRight: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20V9a3 3 0 0 1 3-3h7"/><path d="M15 2l4 4-4 4"/></svg>',
-    mic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>',
     battery1: '<svg width="24" height="12" viewBox="0 0 26 12" fill="none"><rect x="1" y="1" width="21" height="10" rx="2.5" stroke="#ff453a" stroke-width="1.4"/><rect x="3" y="3" width="2.8" height="6" rx="1" fill="#ff453a"/><path d="M24 4v4" stroke="#ff453a" stroke-width="1.8" stroke-linecap="round"/></svg>',
     wifi: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor" stroke="none"/></svg>',
     bt: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11L12 22V2l5.5 4.5-11 11"/></svg>',
@@ -1965,189 +1958,6 @@
     });
   }
 
-  function mgWhackMole(onPassed) {
-    if (tryBlockWithShield("mg_mole")) { if (onPassed) onPassed(); return; }
-    answerInput.blur();
-    state.blockingFx = true;
-    isDrawing = false;
-    var hits = 0;
-    var needed = 3;
-    var el = document.createElement("div");
-    el.className = "fx-backdrop ios-backdrop";
-    el.innerHTML =
-      '<div class="mg-card">' +
-        '<div class="mg-badge">反機器人手速測驗</div>' +
-        '<div class="mg-title">⚡ 快速點中 3 次「🧠」</div>' +
-        '<div class="mg-sub" id="mgMlSub">進度：0 / 3（不要點到 🤖 喔！）</div>' +
-        '<div class="mg-mole-grid" id="mgMlGrid"></div>' +
-      '</div>';
-    fxRoot.appendChild(el);
-
-    var grid = el.querySelector("#mgMlGrid");
-    var sub = el.querySelector("#mgMlSub");
-    var cells = [];
-    for (var i = 0; i < 9; i++) {
-      var c = document.createElement("button");
-      c.type = "button";
-      c.className = "mg-mole-cell";
-      grid.appendChild(c);
-      cells.push(c);
-    }
-
-    var targetIdx = -1;
-    var botIdx = -1;
-    var done = false;
-
-    function spawn() {
-      if (done || state.finished) return;
-      cells.forEach(function (c) {
-        c.className = "mg-mole-cell";
-        c.textContent = "";
-      });
-      targetIdx = Math.floor(Math.random() * 9);
-      do { botIdx = Math.floor(Math.random() * 9); } while (botIdx === targetIdx);
-      cells[targetIdx].classList.add("is-target");
-      cells[targetIdx].textContent = "🧠";
-      cells[botIdx].classList.add("is-bot");
-      cells[botIdx].textContent = "🤖";
-    }
-
-    var iv = setInterval(spawn, 950);
-    spawn();
-
-    cells.forEach(function (c, idx) {
-      c.addEventListener("click", function () {
-        if (done) return;
-        if (idx === targetIdx) {
-          hits++;
-          sub.textContent = "進度：" + hits + " / " + needed;
-          if (hits >= needed) {
-            done = true;
-            clearInterval(iv);
-            sub.textContent = "✓ 確認是聰明的人類！";
-            setTimeout(function () {
-              el.remove();
-              state.blockingFx = false;
-              if (onPassed) onPassed();
-            }, 340);
-          } else {
-            spawn();
-          }
-        } else if (idx === botIdx) {
-          sub.textContent = "🤖 抓到你點機器人！繼續點 🧠 (" + hits + "/3)";
-          spawn();
-        }
-      });
-    });
-  }
-
-  function mgOrder15(onPassed) {
-    if (tryBlockWithShield("mg_order")) { if (onPassed) onPassed(); return; }
-    answerInput.blur();
-    state.blockingFx = true;
-    isDrawing = false;
-    var nextNum = 1;
-    var el = document.createElement("div");
-    el.className = "fx-backdrop ios-backdrop";
-    el.innerHTML =
-      '<div class="mg-card">' +
-        '<div class="mg-badge">邏輯順序驗證</div>' +
-        '<div class="mg-title">🔢 依序點擊 1 → 2 → 3 → 4 → 5</div>' +
-        '<div class="mg-sub" id="mgOrSub">下一個請點：1</div>' +
-        '<div class="mg-order-arena" id="mgOrArena"></div>' +
-      '</div>';
-    fxRoot.appendChild(el);
-
-    var arena = el.querySelector("#mgOrArena");
-    var sub = el.querySelector("#mgOrSub");
-    // 5 well-separated slots shuffled randomly so buttons never overlap
-    var slots = [
-      { l: 10, t: 12 },
-      { l: 68, t: 14 },
-      { l: 38, t: 40 },
-      { l: 12, t: 68 },
-      { l: 70, t: 66 }
-    ];
-    for (var s = slots.length - 1; s > 0; s--) {
-      var r = Math.floor(Math.random() * (s + 1));
-      var tmp = slots[s]; slots[s] = slots[r]; slots[r] = tmp;
-    }
-
-    for (var n = 1; n <= 5; n++) {
-      (function (num, pos) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "mg-num-btn";
-        b.textContent = String(num);
-        b.style.left = (pos.l + Math.floor(Math.random() * 8 - 4)) + "%";
-        b.style.top = (pos.t + Math.floor(Math.random() * 8 - 4)) + "%";
-        b.addEventListener("click", function () {
-          if (num === nextNum) {
-            b.classList.add("is-done");
-            nextNum++;
-            if (nextNum > 5) {
-              sub.textContent = "✓ 順序正確！解鎖成功！";
-              setTimeout(function () {
-                el.remove();
-                state.blockingFx = false;
-                if (onPassed) onPassed();
-              }, 300);
-            } else {
-              sub.textContent = "下一個請點：" + nextNum;
-            }
-          } else if (num > nextNum) {
-            sub.textContent = "❌ 錯囉！現在要點的是：" + nextNum;
-          }
-        });
-        arena.appendChild(b);
-      })(n, slots[n - 1]);
-    }
-  }
-
-  function mgRotateVerify(onPassed) {
-    if (tryBlockWithShield("mg_rotate")) { if (onPassed) onPassed(); return; }
-    answerInput.blur();
-    state.blockingFx = true;
-    isDrawing = false;
-    var angle = pickOne([90, 180, 270]);
-    var icon = pickOne(["🐧", "🚗", "🗽", "🏠", "🦊"]);
-    var el = document.createElement("div");
-    el.className = "fx-backdrop ios-backdrop";
-    el.innerHTML =
-      '<div class="mg-card">' +
-        '<div class="mg-badge">空間方向驗證</div>' +
-        '<div class="mg-title">🔄 把圖案轉回正向！</div>' +
-        '<div class="mg-sub" id="mgRtSub">旋轉至頭朝上後按下確認</div>' +
-        '<div class="mg-rot-stage" id="mgRtStage">' + icon + '</div>' +
-        '<div class="mg-rot-controls">' +
-          '<button type="button" class="mg-rot-btn" id="mgRtL">↺ 左轉 90°</button>' +
-          '<button type="button" class="mg-rot-btn" id="mgRtR">↻ 右轉 90°</button>' +
-        '</div>' +
-        '<button type="button" class="cookie-accept-btn" id="mgRtOk">確認擺正</button>' +
-      '</div>';
-    fxRoot.appendChild(el);
-
-    var stage = el.querySelector("#mgRtStage");
-    var sub = el.querySelector("#mgRtSub");
-    function draw() { stage.style.transform = "rotate(" + angle + "deg)"; }
-    draw();
-
-    el.querySelector("#mgRtL").addEventListener("click", function () { angle -= 90; draw(); });
-    el.querySelector("#mgRtR").addEventListener("click", function () { angle += 90; draw(); });
-    el.querySelector("#mgRtOk").addEventListener("click", function () {
-      if (((angle % 360) + 360) % 360 === 0) {
-        sub.textContent = "✓ 方向正確！驗證通過！";
-        setTimeout(function () {
-          el.remove();
-          state.blockingFx = false;
-          if (onPassed) onPassed();
-        }, 320);
-      } else {
-        sub.textContent = "❌ 還是歪的喔！再轉一下！";
-      }
-    });
-  }
-
   function mgPumpBalloon(onPassed) {
     if (tryBlockWithShield("mg_balloon")) { if (onPassed) onPassed(); return; }
     answerInput.blur();
@@ -2576,58 +2386,6 @@
     }, { passive: true });
   }
 
-  function fxAiThinkingStack() {
-    var old = fxRoot.querySelector(".ai-think-wrap");
-    if (old) old.remove();
-
-    var steps = [
-      { type: "note", text: "正在確認玩家是否真的知道這國在哪。" },
-      { type: "search", prefix: "Searched the web", query: "使用者地理課本去哪了 ›" },
-      { type: "note", text: "Checking whether the player is just randomly guessing." },
-      { type: "search", prefix: "Searched the web", query: "隔壁選手是不是已經舉手了 ›" },
-      { type: "note", text: "結論：我也看不出來，你加油。" }
-    ];
-
-    var wrap = document.createElement("div");
-    wrap.className = "ai-think-wrap";
-    wrap.innerHTML =
-      '<div class="ai-think-head" id="aiThinkHead">' +
-        '<span id="aiThinkLabel">Thinking... ⌄</span>' +
-        '<span style="font-size:11px;opacity:0.65;">點此收合</span>' +
-      '</div>' +
-      '<div class="ai-think-box" id="aiThinkBox"></div>';
-    fxRoot.appendChild(wrap);
-
-    var label = wrap.querySelector("#aiThinkLabel");
-    var box = wrap.querySelector("#aiThinkBox");
-    var alive = true;
-    var sec = 1;
-
-    function closeThink() {
-      alive = false;
-      if (wrap.parentNode) wrap.remove();
-    }
-    wrap.querySelector("#aiThinkHead").addEventListener("click", closeThink);
-
-    steps.forEach(function (st, idx) {
-      addTimeout(function () {
-        if (!alive || !wrap.parentNode) return;
-        label.textContent = idx === steps.length - 1 ? "Thought for " + sec + "s ⌄" : "Searched the web ⌄";
-        sec++;
-        var row = document.createElement("div");
-        row.className = "ai-think-row";
-        if (st.type === "search") {
-          row.innerHTML = '<span>' + st.prefix + '</span><strong>' + st.query + '</strong>';
-        } else {
-          row.textContent = st.text;
-        }
-        box.appendChild(row);
-      }, idx * 850);
-    });
-
-    addTimeout(closeThink, 8500);
-  }
-
   function fxFaceIdFail() {
     var old = fxRoot.querySelector(".faceid-box");
     if (old) old.remove();
@@ -2656,50 +2414,8 @@
     }, 2900);
   }
 
-  function fxGroupChat() {
-    var old = fxRoot.querySelector(".gchat-wrap");
-    if (old) old.remove();
-    var chats = [
-      { av: "😎", name: "阿明", text: "這題我一秒就看出來了欸，太簡單了吧" },
-      { av: "🥺", name: "小美", text: "真的假的？？不要騙我喔" },
-      { av: "👔", name: "主管", text: "@All 大家專心一點，我看誰最後一名" },
-      { av: "🕵️", name: "路人甲", text: "提示：把銀漆刮開就會看到圖片喔（廢話）" },
-      { av: "🤡", name: "阿明", text: "@你 還在刮喔笑死 😂 隔壁已經舉手了" }
-    ];
-    var wrap = document.createElement("div");
-    wrap.className = "gchat-wrap";
-    wrap.innerHTML =
-      '<div class="gchat-head">' +
-        '<span>💬 活動現場大群組 (99+)</span>' +
-        '<button type="button" id="gcClose" style="border:none;background:none;color:#9ca3af;font-size:12px;cursor:pointer;">靜音 ✕</button>' +
-      '</div>' +
-      '<div class="gchat-body" id="gcBody"></div>';
-    fxRoot.appendChild(wrap);
-
-    var body = wrap.querySelector("#gcBody");
-    var alive = true;
-    function closeChat() {
-      alive = false;
-      if (wrap.parentNode) wrap.remove();
-    }
-    wrap.querySelector("#gcClose").addEventListener("click", closeChat);
-
-    chats.forEach(function (c, idx) {
-      addTimeout(function () {
-        if (!alive || !wrap.parentNode) return;
-        var row = document.createElement("div");
-        row.className = "gchat-msg";
-        row.innerHTML =
-          '<div class="gchat-av">' + c.av + '</div>' +
-          '<div class="gchat-bub"><div class="gchat-name">' + c.name + '</div>' + c.text + '</div>';
-        body.appendChild(row);
-      }, idx * 750);
-    });
-    addTimeout(closeChat, 8500);
-  }
-
   /* =====================================================================
-     11D. 20 ULTRA-MODERN 2026 MOBILE DISTRACTIONS
+     11D. MODERN MOBILE DISTRACTIONS
      ===================================================================== */
   // 1. Apple Intelligence 4-edge rainbow glow + Siri orb
   function nAppleIntel() {
@@ -2736,26 +2452,6 @@
     addTimeout(dismiss, 7500);
   }
 
-  // 3. Context Window Compacting
-  function nCompacting() {
-    var el = document.createElement("div");
-    el.className = "n-compact-bar";
-    el.innerHTML =
-      '<div>⚡ Compacting conversation... 正在幫你遺忘剛刮開的線索 (68%)</div>' +
-      '<div class="n-compact-track"><div class="n-compact-fill"></div></div>';
-    fxRoot.appendChild(el);
-    cardStage.style.opacity = "0.55";
-    addTimeout(function () {
-      cardStage.style.opacity = "";
-      if (el.parentNode) el.remove();
-    }, 5000);
-  }
-
-  // 4. Fake Bank OTP SMS (authentic iOS Messages banner)
-  function nOtpSms() {
-    showIosNotification(BRAND_SVG.sms, "系統驗證中心", "您的猜題一次驗證碼為 878787，請勿告知隔壁玩家（有效期限 3 秒）。", "現在", 4800);
-  }
-
   // 5. iCloud Photo Sync Ring (authentic iOS Photos circular progress pie)
   function nIcloudSync() {
     var el = document.createElement("div");
@@ -2771,59 +2467,9 @@
     showToast("正在從 iCloud 照片下載原始影像...", "", 2200);
   }
 
-  // 6. IG Stories 12-segment bar (authentic Instagram UI)
-  function nIgStories() {
-    var segs = "";
-    for (var i = 0; i < 12; i++) {
-      segs += '<div class="n-ig-seg' + (i < 5 ? " done" : i === 5 ? " active" : "") + '"></div>';
-    }
-    var el = document.createElement("div");
-    el.className = "n-ig-top";
-    el.innerHTML =
-      '<div class="n-ig-bars">' + segs + '</div>' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;">' +
-        '<div style="display:flex;align-items:center;gap:8px;">' +
-          '<div class="ig-av-ring"><div class="ig-av-inner">G3</div></div>' +
-          '<span style="font-size:13px;font-weight:700;color:#fff;">guess_country</span>' +
-          '<span style="font-size:12px;color:rgba(255,255,255,0.65);">2分鐘</span>' +
-        '</div>' +
-        '<span style="font-size:16px;color:#fff;letter-spacing:2px;">•••</span>' +
-      '</div>';
-    addCardMicroEl(el, 7000);
-  }
-
-  // 7. Threads Viral Post Notification (authentic iOS notification)
-  function nThreads() {
-    showIosNotification(BRAND_SVG.threads, "Threads · @taiwan_netizen", "脆友熱議：剛剛看到有人連這國都猜不出來，真的笑死...", "剛剛", 5200);
-  }
-
   // 8. Apple Find My Left Behind (authentic iOS Find My banner)
   function nFindMy() {
     showIosNotification(BRAND_SVG.findMy, "尋找", "已遺落「您的地理常識」・最後已知位置位於 12 公里外。", "現在", 5000);
-  }
-
-  // 9. Google Meet / Teams Mic-On Alert
-  function nMeetMic() {
-    var el = document.createElement("div");
-    el.className = "n-meet-red";
-    el.innerHTML =
-      '<div style="display:flex;align-items:center;gap:9px;">' +
-        BRAND_SVG.mic +
-        '<span>會議中：您的麥克風目前為開啟狀態（42 人正在聽）</span>' +
-      '</div>' +
-      '<span style="background:rgba(0,0,0,0.32);padding:4px 10px;border-radius:999px;white-space:nowrap;font-size:12px;">靜音</span>';
-    fxRoot.appendChild(el);
-    function dismiss() { if (el.parentNode) el.remove(); }
-    el.addEventListener("click", function () {
-      showToast("😅 嚇到了吧！其實根本沒開會", "", 1800);
-      dismiss();
-    });
-    addTimeout(dismiss, 6200);
-  }
-
-  // 10. Snapchat / IG Screenshot Alert
-  function nSnapShot() {
-    showCapsule("隔壁玩家已對您的畫面進行截圖", 4200);
   }
 
   // 11. Authentic Apple Pay Sheet
@@ -2861,44 +2507,6 @@
     addTimeout(closePay, 6500);
   }
 
-  // 12. Authentic Taiwan E-Invoice Barcode Card
-  function nInvoice() {
-    var el = document.createElement("div");
-    el.className = "fx-backdrop ios-backdrop";
-    el.innerHTML =
-      '<div class="n-invoice-card">' +
-        '<div class="inv-head"><span>財政部 雲端發票載具</span><span style="font-size:12px;opacity:0.9;">手機條碼</span></div>' +
-        '<div class="inv-body">' +
-          '<div class="n-barcode"></div>' +
-          '<div style="font-family:ui-monospace,Menlo,monospace;font-size:20px;font-weight:800;letter-spacing:0.14em;color:#111827;">/AB87C99</div>' +
-          '<div style="font-size:11.5px;color:#6b7280;margin-top:8px;">請出示給店員刷載具（點擊任意處關閉）</div>' +
-        '</div>' +
-      '</div>';
-    fxRoot.appendChild(el);
-    function closeInv() { if (el.parentNode) el.remove(); }
-    el.addEventListener("click", closeInv);
-    addTimeout(closeInv, 5800);
-  }
-
-  // 13. Authentic Uber Eats iOS Notification
-  function nDelivery() {
-    showIosNotification(BRAND_SVG.uberEats, "Uber Eats", "外送員已將「這題的答案」放在門口並拍照回傳（照片是空的）。", "現在", 5000);
-  }
-
-  // 14. Authentic Google Maps Emerald Nav Bar
-  function nGmaps() {
-    var el = document.createElement("div");
-    el.className = "n-gmaps";
-    el.innerHTML =
-      BRAND_SVG.turnRight +
-      '<div>' +
-        '<div style="font-size:16px;font-weight:800;">300 公尺 · 向右轉往正確國家</div>' +
-        '<div style="font-size:12px;opacity:0.88;margin-top:1px;">正在重新規劃路線...</div>' +
-      '</div>';
-    fxRoot.appendChild(el);
-    addTimeout(function () { if (el.parentNode) el.remove(); }, 5500);
-  }
-
   // 15. Authentic Convenience Store Pickup SMS
   function nCvsPickup() {
     showIosNotification(BRAND_SVG.sms, "7-ELEVEN 交貨便", "您訂購的「地理智商」今日為取貨最後一天，逾期將退回原門市！", "現在", 5000);
@@ -2919,28 +2527,6 @@
     addTimeout(function () { if (el.parentNode) el.remove(); }, 5000);
   }
 
-  // 17. Authentic iOS Split-Screen Calculator
-  function nSplitCalc() {
-    var el = document.createElement("div");
-    el.className = "n-calc-sheet";
-    el.innerHTML =
-      '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#8e8e93;">' +
-        '<span>計算機</span>' +
-        '<button type="button" id="calcClose" style="border:none;background:none;color:#0a84ff;font-weight:700;font-size:13px;cursor:pointer;">完成</button>' +
-      '</div>' +
-      '<div style="text-align:right;font-size:15px;color:#8e8e93;padding:2px 8px 0;font-family:ui-monospace,monospace;">87 × 0</div>' +
-      '<div class="n-calc-disp">0</div>' +
-      '<div class="n-calc-grid">' +
-        '<button class="n-calc-k fn">AC</button><button class="n-calc-k fn">±</button><button class="n-calc-k fn">%</button><button class="n-calc-k op">÷</button>' +
-        '<button class="n-calc-k">7</button><button class="n-calc-k">8</button><button class="n-calc-k">9</button><button class="n-calc-k op">×</button>' +
-        '<button class="n-calc-k">4</button><button class="n-calc-k">5</button><button class="n-calc-k">6</button><button class="n-calc-k op">−</button>' +
-      '</div>';
-    fxRoot.appendChild(el);
-    function closeCalc() { if (el.parentNode) el.remove(); }
-    el.querySelector("#calcClose").addEventListener("click", closeCalc);
-    addTimeout(closeCalc, 6500);
-  }
-
   // 18. Authentic Google Lens 4-Corner Brackets
   function nGoogleLens() {
     var el = document.createElement("div");
@@ -2954,18 +2540,6 @@
       '<div class="lens-dot" style="top:60%;left:64%;animation-delay:0.35s;"></div>' +
       '<div class="n-lens-tag" style="display:inline-flex;align-items:center;gap:6px;">' + BRAND_SVG.lens + '<span>銀色刮刮漆 · 信心度 99.8%</span></div>';
     addCardMicroEl(el, 6500);
-  }
-
-  // 19. Dark / Light Mode Sensor Glitch Flicker
-  function nThemeFlicker() {
-    var toggles = [0, 320, 640, 960, 1280, 1600];
-    toggles.forEach(function (ms, idx) {
-      addTimeout(function () {
-        document.body.classList.toggle("n-light-flash", idx % 2 === 0);
-      }, ms);
-    });
-    addTimeout(function () { document.body.classList.remove("n-light-flash"); }, 1950);
-    showToast("🌗 環境光感測器異常！深淺模式瘋狂切換中", "warn", 2200);
   }
 
   // 20. iMessage White-Outline Sticker Slap
@@ -3040,19 +2614,18 @@
       { id: "filter",         fn: fxGrayscaleOrInvert },
       { id: "apple_charge",   fn: mAppleCharge },
       { id: "mom_call",       fn: fxMomCall },
-      { id: "line_boss",      fn: fxLineBossBanner }
+      { id: "ios_notif",      fn: function () { pickOne([fxLineBossBanner, nFindMy, nCvsPickup])(); } },
+      { id: "airdrop",        fn: mAirDrop },
+      { id: "apple_pay",      fn: nApplePay },
+      { id: "content_policy", fn: nContentPolicy }
     ];
 
     // Interactive mini-games & occasional classic modals (capped so it never feels spammy!)
     var modalPool = [
       { id: "mg_slider",    fn: function () { mgSliderPuzzle(null); } },
       { id: "mg_timing",    fn: function () { mgTimingBar(null); } },
-      { id: "mg_mole",      fn: function () { mgWhackMole(null); } },
-      { id: "mg_order",     fn: function () { mgOrder15(null); } },
-      { id: "mg_rotate",    fn: function () { mgRotateVerify(null); } },
       { id: "mg_balloon",   fn: function () { mgPumpBalloon(null); } },
       { id: "mg_dino",      fn: function () { mgChromeDino(null); } },
-      { id: "claude_status", fn: fxClaudeStatusOutage },
       { id: "ad_math",      fn: adMathGate },
       { id: "ad_shop",      fn: adShakeShop },
       { id: "ad_paywall",   fn: adConfirmShame },
@@ -3075,7 +2648,7 @@
   }
 
   /* =====================================================================
-     12B. 30 HARMLESS MICRO-DISTRACTIONS + LIVELY DANMAKU ENGINE
+     12B. VISUAL MICRO-DISTRACTIONS + DANMAKU ENGINE
      ===================================================================== */
   var DANMAKU_LINES = [
     "這題超簡單吧？",
@@ -3098,32 +2671,10 @@
 
   var DANMAKU_COLORS = ["#ffffff", "#fde047", "#67e8f9", "#f9a8d4", "#86efac", "#fdba74"];
 
-  function showCapsule(text, duration) {
-    var el = document.createElement("div");
-    el.className = "m-capsule";
-    el.textContent = text;
-    fxRoot.appendChild(el);
-    requestAnimationFrame(function () { el.classList.add("is-visible"); });
-    addTimeout(function () {
-      el.classList.remove("is-visible");
-      setTimeout(function () { if (el.parentNode) el.remove(); }, 320);
-    }, duration || 2800);
-  }
-
   function addCardMicroEl(el, duration) {
     cardStage.appendChild(el);
     addTimeout(function () { if (el.parentNode) el.remove(); }, duration);
     return el;
-  }
-
-  // 1. 畫面默默歪頭
-  function mTilt() {
-    cardStage.classList.add("m-tilt-r");
-    addTimeout(function () {
-      cardStage.classList.remove("m-tilt-r");
-      cardStage.classList.add("m-tilt-l");
-      addTimeout(function () { cardStage.classList.remove("m-tilt-l"); }, 4500);
-    }, 4500);
   }
 
   // 2. 假螢幕保護貼裂痕（寫實雙層折射蜘蛛網裂痕）
@@ -3161,13 +2712,6 @@
     var el = document.createElement("div");
     el.className = "m-card-layer m-crt";
     addCardMicroEl(el, 8000);
-  }
-
-  // 5. 螢幕起霧水氣
-  function mFog() {
-    var el = document.createElement("div");
-    el.className = "m-card-layer m-fog";
-    addCardMicroEl(el, 8100);
   }
 
   // 6. 假電量 1% 紅字閃爍（真實 iOS 電池圖示）
@@ -3248,16 +2792,6 @@
     }
   }
 
-  // 11. 假系統更新浮球
-  function mUpdateBubble() {
-    var el = document.createElement("div");
-    el.className = "m-bubble";
-    el.textContent = "系統更新 99%";
-    el.addEventListener("click", function () { if (el.parentNode) el.remove(); });
-    fxRoot.appendChild(el);
-    addTimeout(function () { if (el.parentNode) el.remove(); }, 4800);
-  }
-
   // 12. 假螢幕錄影紅點
   function mRecDot() {
     var el = document.createElement("div");
@@ -3270,16 +2804,6 @@
   function mHeartTrail() {
     state.heartTrailActive = true;
     addTimeout(function () { state.heartTrailActive = false; }, 9000);
-  }
-
-  // 14. 觸控微偏移 18px
-  function mTouchOffset() {
-    state.touchOffsetX = 18;
-    state.touchOffsetY = -18;
-    addTimeout(function () {
-      state.touchOffsetX = 0;
-      state.touchOffsetY = 0;
-    }, 8500);
   }
 
   // 15. 銀漆強光反光掃過
@@ -3297,25 +2821,6 @@
     el.style.left = (15 + Math.random() * 45) + "%";
     el.style.top = (20 + Math.random() * 50) + "%";
     addCardMicroEl(el, 7500);
-  }
-
-  // 17. 銀漆浮現心理戰文字
-  function mPsyText() {
-    var el = document.createElement("div");
-    el.className = "m-psy-text";
-    el.style.top = (25 + Math.random() * 42) + "%";
-    el.textContent = pickOne(["往左上刮（才怪）", "這題絕對不是台灣", "再刮 3 秒就猜到了吧？", "好像快看到了喔 👀"]);
-    addCardMicroEl(el, 7500);
-  }
-
-  // 18. 廢話 AI 小提示氣泡
-  function mUselessTip() {
-    showToast(pickOne([
-      "💡 小提示：這個國家在地球上",
-      "💡 小提示：這張圖是彩色的",
-      "💡 小提示：答案不是火星",
-      "💡 小提示：刮開就會看到圖片喔"
-    ]), "", 2800);
   }
 
   // 19. Placeholder 心理戰
@@ -3341,21 +2846,6 @@
   function mInputWobble() {
     answerInput.classList.add("m-wobble");
     addTimeout(function () { answerInput.classList.remove("m-wobble"); }, 9000);
-  }
-
-  // 23. 假「偷看中」小狀態
-  function mPeekingStatus() {
-    var el = document.createElement("div");
-    el.className = "m-peek-pill";
-    el.textContent = pickOne(["👀 AI 正在偷看你打什麼...", "⌨️ 隔壁玩家正在輸入中..."]);
-    fxRoot.appendChild(el);
-    addTimeout(function () { if (el.parentNode) el.remove(); }, 6500);
-  }
-
-  // 24. 輸入框夜店霓虹跑馬燈
-  function mNeonBorder() {
-    answerInput.classList.add("m-neon");
-    addTimeout(function () { answerInput.classList.remove("m-neon"); }, 9000);
   }
 
   // 25. Authentic iOS AirDrop Sheet
@@ -3385,11 +2875,6 @@
       dismiss();
     });
     addTimeout(dismiss, 5200);
-  }
-
-  // 26. 假 2G 訊號切換條
-  function mFake2G() {
-    showCapsule("行動數據訊號微弱・已切換為 EDGE (2G)", 3400);
   }
 
   // 27. 假自動截圖閃光
@@ -3437,13 +2922,6 @@
     addTimeout(function () { if (el.parentNode) el.remove(); }, 2500);
   }
 
-  // 30. 假戰報心理壓迫
-  function mFakeLeaderboard() {
-    var sec = 7 + Math.random() * 6;
-    var secStr = (sec < 10 ? "00:0" : "00:") + sec.toFixed(2);
-    showCapsule("🏆 剛才有人 " + secStr + " 過關了！（才怪）", 3200);
-  }
-
   // 31. Authentic Apple MagSafe Charging Ring (blocks scratching until animation ends)
   function mAppleCharge() {
     if (state.blockingFx) return;
@@ -3473,169 +2951,35 @@
     }, 3850);
   }
 
-  // 32. Authentic Claude Weekly Limit Toast
-  function mClaudeLimit() {
-    var el = document.createElement("div");
-    el.className = "m-claude-limit";
-    el.innerHTML =
-      '<div class="m-claude-icon">' + BRAND_SVG.claude + '</div>' +
-      '<div style="flex:1;min-width:0;">' +
-        '<div class="m-claude-title">Claude</div>' +
-        '<div class="m-claude-msg">You\'ve hit your weekly limit · resets 6pm (Asia/Taipei)</div>' +
-      '</div>' +
-      '<div class="claude-upgrade-pill">Upgrade</div>';
-    fxRoot.appendChild(el);
-    requestAnimationFrame(function () { el.classList.add("is-visible"); });
-    function dismiss() {
-      el.classList.remove("is-visible");
-      setTimeout(function () { if (el.parentNode) el.remove(); }, 320);
-    }
-    el.addEventListener("click", dismiss);
-    addTimeout(dismiss, 4600);
-  }
-
-  // 33. Authentic status.claude.com Major Outage Page
-  function fxClaudeStatusOutage() {
-    if (tryBlockWithShield("claude_status")) return;
-    answerInput.blur();
-    state.blockingFx = true;
-    isDrawing = false;
-    activePointerId = null;
-    lastPt = null;
-
-    function buildBars(tailStates) {
-      var html = "";
-      for (var i = 0; i < 30; i++) {
-        var idxFromEnd = 29 - i;
-        var cls = idxFromEnd < tailStates.length ? tailStates[tailStates.length - 1 - idxFromEnd] : "";
-        html += '<div class="cs-bar' + (cls ? " " + cls : "") + '"></div>';
-      }
-      return html;
-    }
-
-    var el = document.createElement("div");
-    el.className = "fx-backdrop cs-screen";
-    el.innerHTML =
-      '<div class="cs-wrap">' +
-        '<div class="cs-header">' +
-          '<div class="cs-brand"><span style="color:#d97757;display:inline-flex;">' + BRAND_SVG.claude + '</span><span>Claude Status</span></div>' +
-          '<span class="cs-sub-pill">SUBSCRIBE</span>' +
-        '</div>' +
-        '<div class="cs-banner" id="csBanner">' +
-          '<span id="csBannerTxt">Major System Outage</span>' +
-          '<span style="font-size:12px;opacity:0.9;">HTTP 529</span>' +
-        '</div>' +
-        '<div class="cs-incident" id="csInc">' +
-          '<div class="cs-inc-title">Elevated errors on Claude Opus &amp; ScratchCard API</div>' +
-          '<div class="cs-inc-body"><b>Investigating</b> - We are investigating elevated <code>529 overloaded_error</code> rates caused by players scratching too aggressively.</div>' +
-          '<div class="cs-inc-time">Just now · Asia/Taipei</div>' +
-        '</div>' +
-        '<div class="cs-components">' +
-          '<div class="cs-row">' +
-            '<div class="cs-row-top"><span class="cs-row-name">claude.ai</span><span class="cs-row-state red" data-st>Major Outage</span></div>' +
-            '<div class="cs-bars">' + buildBars(["amber", "red", "red"]) + '</div>' +
-          '</div>' +
-          '<div class="cs-row">' +
-            '<div class="cs-row-top"><span class="cs-row-name">Claude API</span><span class="cs-row-state red" data-st>Major Outage</span></div>' +
-            '<div class="cs-bars">' + buildBars(["amber", "amber", "red"]) + '</div>' +
-          '</div>' +
-          '<div class="cs-row">' +
-            '<div class="cs-row-top"><span class="cs-row-name">Claude Code</span><span class="cs-row-state amber" data-st>Degraded Performance</span></div>' +
-            '<div class="cs-bars">' + buildBars(["amber", "amber"]) + '</div>' +
-          '</div>' +
-          '<div class="cs-row">' +
-            '<div class="cs-row-top"><span class="cs-row-name">Player Geography Brain</span><span class="cs-row-state red" data-st>Major Outage</span></div>' +
-            '<div class="cs-bars">' + buildBars(["red", "red", "red", "red"]) + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<button type="button" class="cs-refresh-btn" id="csRetry">Refresh Status（重試恢復連線）</button>' +
-      '</div>';
-    fxRoot.appendChild(el);
-
-    var retrying = false;
-    el.querySelector("#csRetry").addEventListener("click", function () {
-      if (retrying) return;
-      retrying = true;
-      var btn = el.querySelector("#csRetry");
-      btn.textContent = "Monitoring → Resolved...";
-      setTimeout(function () {
-        el.querySelector("#csBanner").classList.add("is-ok");
-        el.querySelector("#csBannerTxt").textContent = "All Systems Operational";
-        el.querySelectorAll("[data-st]").forEach(function (s) {
-          s.className = "cs-row-state green";
-          s.textContent = "Operational";
-        });
-        setTimeout(function () {
-          if (el.parentNode) el.remove();
-          state.blockingFx = false;
-        }, 550);
-      }, 450);
-    });
-  }
-
+  // Interval pool is visual-only: anything with a text card or toast lives in the mid-event pool.
   var MICRO_FX_POOL = [
-    { weight: 5, fn: mDanmaku }, // Extra lively Danmaku frequency!
-    { weight: 2, fn: mAppleCharge },
-    { weight: 2, fn: mClaudeLimit },
-    { weight: 2, fn: fxAiThinkingStack },
+    { weight: 3, fn: mDanmaku },
     { weight: 2, fn: fxFaceIdFail },
-    { weight: 2, fn: fxGroupChat },
     { weight: 2, fn: nAppleIntel },
-    { weight: 2, fn: nContentPolicy },
-    { weight: 2, fn: nCompacting },
-    { weight: 2, fn: nFindMy },
-    { weight: 2, fn: nMeetMic },
-    { weight: 2, fn: nApplePay },
-    { weight: 2, fn: nInvoice },
-    { weight: 2, fn: nNameDrop },
-    { weight: 2, fn: nGoogleLens },
-    { weight: 2, fn: nStickers },
-    { weight: 1, fn: nOtpSms },
-    { weight: 1, fn: nIcloudSync },
-    { weight: 1, fn: nIgStories },
-    { weight: 1, fn: nThreads },
-    { weight: 1, fn: nSnapShot },
-    { weight: 1, fn: nDelivery },
-    { weight: 1, fn: nGmaps },
-    { weight: 1, fn: nCvsPickup },
-    { weight: 1, fn: nSplitCalc },
-    { weight: 1, fn: nThemeFlicker },
     { weight: 2, fn: fxDynamicIsland },
-    { weight: 2, fn: fxRaindrops },
-    { weight: 2, fn: fxSoapBubbles },
-    { weight: 2, fn: fxGravityDrift },
-    { weight: 2, fn: function () { applyGenzSuffixNow(false); } },
-    { weight: 2, fn: function () { fxFakeErrorBox(); } },
-    { weight: 1, fn: fxEnglishOnly },
-    { weight: 1, fn: mTilt },
+    { weight: 2, fn: nStickers },
+    { weight: 1, fn: nNameDrop },
+    { weight: 1, fn: nGoogleLens },
+    { weight: 1, fn: nIcloudSync },
+    { weight: 1, fn: mAirPods },
+    { weight: 1, fn: mFakeVolume },
+    { weight: 1, fn: mBattery },
+    { weight: 1, fn: mRecDot },
+    { weight: 1, fn: mFakeScreenshot },
     { weight: 1, fn: mCrack },
     { weight: 1, fn: mMirror },
     { weight: 1, fn: mCrt },
-    { weight: 1, fn: mFog },
-    { weight: 1, fn: mBattery },
     { weight: 1, fn: mHair },
     { weight: 1, fn: mBug },
     { weight: 1, fn: mGreasyPrints },
-    { weight: 1, fn: mUpdateBubble },
-    { weight: 1, fn: mRecDot },
-    { weight: 1, fn: mHeartTrail },
-    { weight: 1, fn: mTouchOffset },
     { weight: 1, fn: mGlare },
     { weight: 1, fn: mMosaic },
-    { weight: 1, fn: mPsyText },
-    { weight: 1, fn: mUselessTip },
+    { weight: 1, fn: mHeartTrail },
     { weight: 1, fn: mPlaceholderTroll },
     { weight: 1, fn: mSubmitRename },
     { weight: 1, fn: mSubmitShrink },
     { weight: 1, fn: mInputWobble },
-    { weight: 1, fn: mPeekingStatus },
-    { weight: 1, fn: mNeonBorder },
-    { weight: 1, fn: mAirDrop },
-    { weight: 1, fn: mFake2G },
-    { weight: 1, fn: mFakeScreenshot },
-    { weight: 1, fn: mAirPods },
-    { weight: 1, fn: mFakeVolume },
-    { weight: 1, fn: mFakeLeaderboard }
+    { weight: 1, fn: fxEnglishOnly }
   ];
 
   function scheduleNextMicroFx(delayMs) {
@@ -3709,7 +3053,7 @@
       var choices = [];
       if (!state.autocorrectUsed) choices.push("autocorrect");
       if (!state.twinUsed) choices.push("twin");
-      choices.push("recaptcha", "mg_slider", "mg_timing", "mg_mole", "mg_order", "mg_rotate", "mg_balloon", "mg_dino");
+      choices.push("recaptcha", "mg_slider", "mg_timing", "mg_balloon", "mg_dino");
       if (state.runawayCount === 0) choices.push("runaway");
 
       var picked = pickOne(choices);
@@ -3734,15 +3078,6 @@
         return;
       } else if (picked === "mg_timing") {
         mgTimingBar(evaluateAnswer);
-        return;
-      } else if (picked === "mg_mole") {
-        mgWhackMole(evaluateAnswer);
-        return;
-      } else if (picked === "mg_order") {
-        mgOrder15(evaluateAnswer);
-        return;
-      } else if (picked === "mg_rotate") {
-        mgRotateVerify(evaluateAnswer);
         return;
       } else if (picked === "mg_balloon") {
         mgPumpBalloon(evaluateAnswer);
@@ -3922,9 +3257,6 @@
       // Interactive Captcha Mini-Games
       mg_slider: function () { mgSliderPuzzle(function () { showToast("✓ 拼圖驗證通過（預覽）", "buff", 1600); }); },
       mg_timing: function () { mgTimingBar(function () { showToast("✓ 反應力驗證通過（預覽）", "buff", 1600); }); },
-      mg_mole: function () { mgWhackMole(function () { showToast("✓ 打地鼠驗證通過（預覽）", "buff", 1600); }); },
-      mg_order: function () { mgOrder15(function () { showToast("✓ 順序驗證通過（預覽）", "buff", 1600); }); },
-      mg_rotate: function () { mgRotateVerify(function () { showToast("✓ 旋轉驗證通過（預覽）", "buff", 1600); }); },
       mg_balloon: function () { mgPumpBalloon(function () { showToast("✓ 氣球爆破驗證通過（預覽）", "buff", 1600); }); },
       mg_dino: function () { mgChromeDino(function () { showToast("✓ 網路已恢復連線（預覽）", "buff", 1600); }); },
       // Heavy & Input Pranks
@@ -3972,30 +3304,15 @@
       // 32 Harmless Micro-Distractions
       m_danmaku: mDanmaku,
       m_apple_charge: mAppleCharge,
-      m_claude_limit: mClaudeLimit,
-      fx_claude_status: fxClaudeStatusOutage,
-      fx_ai_think: fxAiThinkingStack,
       fx_faceid_fail: fxFaceIdFail,
-      fx_group_chat: fxGroupChat,
       n_apple_intel: nAppleIntel,
       n_content_policy: nContentPolicy,
-      n_compacting: nCompacting,
-      n_otp_sms: nOtpSms,
       n_icloud_sync: nIcloudSync,
-      n_ig_stories: nIgStories,
-      n_threads: nThreads,
       n_find_my: nFindMy,
-      n_meet_mic: nMeetMic,
-      n_snap_shot: nSnapShot,
       n_apple_pay: nApplePay,
-      n_invoice: nInvoice,
-      n_delivery: nDelivery,
-      n_gmaps: nGmaps,
       n_cvs_pickup: nCvsPickup,
       n_namedrop: nNameDrop,
-      n_split_calc: nSplitCalc,
       n_google_lens: nGoogleLens,
-      n_theme_flicker: nThemeFlicker,
       n_stickers: nStickers,
       m_genz_suffix: function () { applyGenzSuffixNow(true); },
       fx_english_only: fxEnglishOnly,
@@ -4005,35 +3322,25 @@
       ad_paywall: adConfirmShame,
       ad_5star: adForce5Star,
       ad_live: adLiveStream,
-      m_tilt: mTilt,
       m_crack: mCrack,
       m_mirror: mMirror,
       m_crt: mCrt,
-      m_fog: mFog,
       m_battery: mBattery,
       m_hair: mHair,
       m_bug: mBug,
       m_greasy: mGreasyPrints,
-      m_update_bubble: mUpdateBubble,
       m_rec: mRecDot,
       m_heart_trail: mHeartTrail,
-      m_touch_offset: mTouchOffset,
       m_glare: mGlare,
       m_mosaic: mMosaic,
-      m_psy_text: mPsyText,
-      m_useless_tip: mUselessTip,
       m_placeholder: mPlaceholderTroll,
       m_submit_rename: mSubmitRename,
       m_submit_shrink: mSubmitShrink,
       m_input_wobble: mInputWobble,
-      m_peeking: mPeekingStatus,
-      m_neon: mNeonBorder,
       m_airdrop: mAirDrop,
-      m_2g: mFake2G,
       m_screenshot: mFakeScreenshot,
       m_airpods: mAirPods,
-      m_volume: mFakeVolume,
-      m_leaderboard: mFakeLeaderboard
+      m_volume: mFakeVolume
     };
 
     window.__FX_API = {
@@ -4067,18 +3374,14 @@
         fxRoot.innerHTML = "";
         state.blockingFx = false;
         state.heartTrailActive = false;
-        state.touchOffsetX = 0;
-        state.touchOffsetY = 0;
         state.reverseTouch = false;
         state.flashlightEl = null;
         state.frostEl = null;
         state.evaporateActive = false;
         cardStage.className = "card-stage";
-        cardStage.style.opacity = "";
-        document.body.classList.remove("n-light-flash");
-        var extras = cardStage.querySelectorAll(".m-card-layer,.m-battery,.m-rec,.m-mosaic-tag,.m-psy-text,.p-flashlight,.p-frost,.n-policy-overlay,.n-icloud-wrap,.n-ig-top,.n-lens-box,.n-sticker");
+        var extras = cardStage.querySelectorAll(".m-card-layer,.m-battery,.m-rec,.m-mosaic-tag,.p-flashlight,.p-frost,.n-policy-overlay,.n-icloud-wrap,.n-lens-box,.n-sticker");
         for (var i = 0; i < extras.length; i++) extras[i].remove();
-        answerInput.classList.remove("fx-invisible", "fx-passmask", "m-wobble", "m-neon");
+        answerInput.classList.remove("fx-invisible", "fx-passmask", "m-wobble");
         answerInput.placeholder = "輸入國家名稱（中／英）";
         submitBtn.textContent = "送出";
         submitBtn.classList.remove("m-shrink");

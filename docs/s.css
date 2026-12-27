@@ -1220,8 +1220,7 @@ html, body {
 /* ========================================================
    30 HARMLESS MICRO-DISTRACTIONS + DANMAKU
    ======================================================== */
-.card-stage.m-tilt-r { transform: rotate(5deg); }
-.card-stage.m-tilt-l { transform: rotate(-5.5deg); }
+
 .card-stage.m-mirror .photo-layer { transform: scaleX(-1); }
 
 .answer-input.m-wobble {
@@ -1234,16 +1233,6 @@ html, body {
   to   { transform: skewX(6deg); }
 }
 
-.answer-input.m-neon {
-  animation: neonRing 0.55s linear infinite;
-}
-@keyframes neonRing {
-  0%   { border-color: #f43f5e; box-shadow: 0 0 12px #f43f5e; }
-  25%  { border-color: #facc15; box-shadow: 0 0 12px #facc15; }
-  50%  { border-color: #4ade80; box-shadow: 0 0 12px #4ade80; }
-  75%  { border-color: #38bdf8; box-shadow: 0 0 12px #38bdf8; }
-  100% { border-color: #c084fc; box-shadow: 0 0 12px #c084fc; }
-}
 
 .submit-btn.m-shrink {
   transform: scale(0.75);
@@ -1273,18 +1262,6 @@ html, body {
   to   { opacity: 0.92; }
 }
 
-.m-fog {
-  background: radial-gradient(circle at 50% 45%, rgba(240, 248, 255, 0.72), rgba(215, 232, 248, 0.58));
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  animation: fogFade 8s ease forwards;
-}
-@keyframes fogFade {
-  0%   { opacity: 0; }
-  18%  { opacity: 1; }
-  75%  { opacity: 0.85; }
-  100% { opacity: 0; }
-}
 
 .m-glare {
   background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.88) 50%, transparent 80%);
@@ -1354,20 +1331,6 @@ html, body {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
 }
 
-.m-psy-text {
-  position: absolute;
-  z-index: 27;
-  left: 50%;
-  transform: translateX(-50%) rotate(-6deg);
-  padding: 6px 14px;
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.52);
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 16px;
-  font-weight: 900;
-  white-space: nowrap;
-  pointer-events: none;
-}
 
 .m-fingerprint {
   position: absolute;
@@ -1395,26 +1358,6 @@ html, body {
   user-select: none;
 }
 
-.m-bubble {
-  position: fixed;
-  z-index: 165;
-  right: 12px;
-  top: 42%;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: rgba(37, 99, 235, 0.94);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 800;
-  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
-  pointer-events: auto;
-  cursor: pointer;
-  animation: bubbleFloat 1.2s infinite alternate ease-in-out;
-}
-@keyframes bubbleFloat {
-  from { transform: translateY(-8px); }
-  to   { transform: translateY(10px); }
-}
 
 .m-heart-pop {
   position: fixed;
@@ -1446,48 +1389,8 @@ html, body {
 }
 
 /* Peeking status above input dock */
-.m-peek-pill {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 76px;
-  z-index: 164;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(17, 24, 39, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #e5e7eb;
-  font-size: 12px;
-  font-weight: 700;
-  pointer-events: none;
-  white-space: nowrap;
-}
 
 /* Fake iOS Dynamic Island / Capsule Pill (AirPods, 2G, Leaderboard) */
-.m-capsule {
-  position: fixed;
-  top: max(12px, env(safe-area-inset-top));
-  left: 50%;
-  transform: translateX(-50%) translateY(-130%);
-  z-index: 172;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: rgba(12, 14, 18, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
-  max-width: 92vw;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-  pointer-events: none;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.m-capsule.is-visible {
-  transform: translateX(-50%) translateY(0);
-}
 
 /* Fake Screenshot Flash + Corner Thumb */
 .m-flash {
@@ -1611,52 +1514,6 @@ html, body {
 }
 
 /* 32. Fake Claude Weekly Limit Toast */
-.m-claude-limit {
-  position: fixed;
-  top: max(14px, env(safe-area-inset-top));
-  left: 50%;
-  transform: translateX(-50%) translateY(-140%);
-  z-index: 174;
-  width: min(390px, calc(100vw - 20px));
-  padding: 13px 15px;
-  border-radius: 14px;
-  background: #2b2623;
-  border: 1px solid rgba(217, 119, 87, 0.55);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
-  color: #f5ece6;
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  pointer-events: auto;
-  cursor: pointer;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.m-claude-limit.is-visible {
-  transform: translateX(-50%) translateY(0);
-}
-.m-claude-icon {
-  flex: 0 0 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: #d97757;
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 900;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.m-claude-title {
-  font-size: 13px;
-  font-weight: 800;
-  color: #f3b59d;
-  margin-bottom: 2px;
-}
-.m-claude-msg {
-  font-size: 13px;
-  line-height: 1.4;
-  color: #f5ece6;
-}
 
 /* 33. Fake iPhone Incoming Call ("阿母") */
 .mom-call {
@@ -2044,97 +1901,10 @@ html, body {
 }
 
 /* 3. Whack-a-Mole Grid */
-.mg-mole-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.mg-mole-cell {
-  aspect-ratio: 1;
-  border-radius: 12px;
-  border: 2px solid #e5e7eb;
-  background: #f3f4f6;
-  font-size: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: transform 0.1s ease, background 0.12s ease;
-}
-.mg-mole-cell.is-target {
-  background: #dcfce7;
-  border-color: #22c55e;
-  transform: scale(1.04);
-}
-.mg-mole-cell.is-bot {
-  background: #fee2e2;
-  border-color: #f87171;
-}
 
 /* 4. Tap 1 to 5 in Order */
-.mg-order-arena {
-  position: relative;
-  width: 100%;
-  height: 210px;
-  border-radius: 12px;
-  background: #f3f4f6;
-  border: 1px solid #e5e7eb;
-  margin-bottom: 8px;
-  overflow: hidden;
-}
-.mg-num-btn {
-  position: absolute;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 2px solid #2563eb;
-  background: #ffffff;
-  color: #1d4ed8;
-  font-size: 20px;
-  font-weight: 900;
-  cursor: pointer;
-  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.2);
-}
-.mg-num-btn.is-done {
-  background: #22c55e;
-  border-color: #16a34a;
-  color: #ffffff;
-  transform: scale(0.82);
-  opacity: 0.45;
-}
 
 /* 5. Rotate to Upright */
-.mg-rot-stage {
-  width: 128px;
-  height: 128px;
-  margin: 0 auto 14px;
-  border-radius: 50%;
-  background: #f3f4f6;
-  border: 2px solid #d1d5db;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 64px;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.mg-rot-controls {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  margin-bottom: 12px;
-}
-.mg-rot-btn {
-  flex: 1;
-  height: 42px;
-  border-radius: 10px;
-  border: 1px solid #d1d5db;
-  background: #f9fafb;
-  color: #111827;
-  font-size: 16px;
-  font-weight: 800;
-  cursor: pointer;
-}
 
 /* 6. Pump Balloon */
 .mg-balloon-stage {
@@ -2303,57 +2073,6 @@ html, body {
 }
 
 /* Fake AI Thinking / Tool-Call Log growing UPWARD from above input box */
-.ai-think-wrap {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 76px;
-  z-index: 167;
-  width: min(444px, calc(100vw - 28px));
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  pointer-events: auto;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", sans-serif;
-}
-.ai-think-head {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.56);
-  padding: 0 4px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-}
-.ai-think-box {
-  background: rgba(18, 18, 20, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
-}
-.ai-think-row {
-  padding: 10px 14px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.62);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  animation: thinkRowIn 0.25s ease forwards;
-}
-.ai-think-row:first-child {
-  border-top: none;
-}
-.ai-think-row strong {
-  color: #f3f4f6;
-  font-weight: 600;
-  margin-left: 6px;
-}
-@keyframes thinkRowIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
 
 /* Fake iOS Face ID Scan Fail */
 .faceid-box {
@@ -2408,71 +2127,6 @@ html, body {
 }
 
 /* Floating Group Chat Spam Overlay */
-.gchat-wrap {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 76px;
-  z-index: 166;
-  width: min(410px, calc(100vw - 26px));
-  border-radius: 16px;
-  background: rgba(17, 24, 39, 0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
-  overflow: hidden;
-  pointer-events: auto;
-}
-.gchat-head {
-  padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.06);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
-  font-weight: 800;
-  color: #e5e7eb;
-}
-.gchat-body {
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  max-height: 210px;
-  overflow: hidden;
-}
-.gchat-msg {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 13px;
-  line-height: 1.35;
-  animation: thinkRowIn 0.24s ease forwards;
-}
-.gchat-av {
-  flex: 0 0 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #374151;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-}
-.gchat-bub {
-  background: rgba(255, 255, 255, 0.11);
-  color: #f9fafb;
-  padding: 6px 10px;
-  border-radius: 12px;
-}
-.gchat-name {
-  font-size: 11px;
-  color: #93c5fd;
-  font-weight: 700;
-  margin-bottom: 1px;
-}
 
 /* ========================================================
    20 ULTRA-MODERN 2026 MOBILE DISTRACTIONS
@@ -2544,40 +2198,6 @@ html, body {
 }
 
 /* 3. Context Compacting Banner */
-.n-compact-bar {
-  position: fixed;
-  top: max(14px, env(safe-area-inset-top));
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 173;
-  width: min(370px, calc(100vw - 24px));
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: rgba(18, 18, 22, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #e5e7eb;
-  font-size: 12.5px;
-  font-weight: 700;
-  pointer-events: none;
-}
-.n-compact-track {
-  height: 5px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  margin-top: 8px;
-  overflow: hidden;
-}
-.n-compact-fill {
-  height: 100%;
-  width: 68%;
-  background: linear-gradient(90deg, #38bdf8, #a855f7);
-  animation: compactAnim 4.8s ease-in-out forwards;
-}
-@keyframes compactAnim {
-  0%   { width: 12%; }
-  70%  { width: 88%; }
-  100% { width: 100%; }
-}
 
 /* 5. iCloud Photo Sync Ring */
 .n-icloud-wrap {
@@ -2602,52 +2222,8 @@ html, body {
 }
 
 /* 6. IG Stories Progress Bar */
-.n-ig-top {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 29;
-  padding: 10px 10px 18px;
-  background: linear-gradient(180deg, rgba(0,0,0,0.72), transparent);
-  pointer-events: none;
-}
-.n-ig-bars {
-  display: flex;
-  gap: 3px;
-  margin-bottom: 8px;
-}
-.n-ig-seg {
-  flex: 1;
-  height: 2.5px;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.35);
-  overflow: hidden;
-}
-.n-ig-seg.done { background: #ffffff; }
 
 /* 9. Google Meet / Teams Mic-On Red Alert */
-.n-meet-red {
-  position: fixed;
-  top: max(10px, env(safe-area-inset-top));
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 175;
-  width: min(400px, calc(100vw - 20px));
-  padding: 11px 14px;
-  border-radius: 12px;
-  background: #dc2626;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  box-shadow: 0 12px 30px rgba(220, 38, 38, 0.55);
-  pointer-events: auto;
-  cursor: pointer;
-}
 
 /* 11. Fake Apple Pay Sheet */
 .n-pay-sheet {
@@ -2684,45 +2260,8 @@ html, body {
 }
 
 /* 12. Taiwan E-Invoice Barcode */
-.n-invoice-card {
-  width: min(330px, 90vw);
-  border-radius: 18px;
-  background: #ffffff;
-  color: #111827;
-  padding: 20px 18px;
-  text-align: center;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-  cursor: pointer;
-}
-.n-barcode {
-  height: 68px;
-  margin: 12px 0 6px;
-  background: repeating-linear-gradient(
-    90deg,
-    #000 0px, #000 3px, #fff 3px, #fff 6px,
-    #000 6px, #000 7px, #fff 7px, #fff 11px,
-    #000 11px, #000 15px, #fff 15px, #fff 18px
-  );
-}
 
 /* 14. Google Maps Green Nav Bar */
-.n-gmaps {
-  position: fixed;
-  top: max(10px, env(safe-area-inset-top));
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 174;
-  width: min(400px, calc(100vw - 20px));
-  padding: 12px 15px;
-  border-radius: 14px;
-  background: #0f766e;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
-  pointer-events: none;
-}
 
 /* 16. iOS NameDrop Liquid Top Glow */
 .n-namedrop {
@@ -2748,42 +2287,6 @@ html, body {
 }
 
 /* 17. Fake Split-Screen Calculator */
-.n-calc-sheet {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 173;
-  width: min(440px, 100vw);
-  background: #000000;
-  border-top: 3px solid #4b5563;
-  padding: 10px 14px max(16px, env(safe-area-inset-bottom));
-  pointer-events: auto;
-}
-.n-calc-disp {
-  text-align: right;
-  font-size: 32px;
-  font-weight: 300;
-  color: #ffffff;
-  padding: 6px 8px;
-  font-family: ui-monospace, "SF Mono", monospace;
-}
-.n-calc-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-.n-calc-k {
-  height: 44px;
-  border-radius: 999px;
-  border: none;
-  background: #333333;
-  color: #ffffff;
-  font-size: 18px;
-  font-weight: 700;
-}
-.n-calc-k.op { background: #ff9f0a; }
-.n-calc-k.fn { background: #a5a5a5; color: #000; }
 
 /* 18. Google Lens Scan Box */
 .n-lens-box {
@@ -2811,10 +2314,6 @@ html, body {
 }
 
 /* 19. Theme Flicker */
-body.n-light-flash, body.n-light-flash #app {
-  background: #ffffff !important;
-  filter: invert(0.92);
-}
 
 /* 20. iMessage White-Outline Sticker Slap */
 .n-sticker {
@@ -3264,53 +2763,8 @@ body.n-light-flash, body.n-light-flash #app {
 }
 
 /* Authentic Claude Warm Charcoal Rate-Limit Toast */
-.m-claude-limit {
-  background: #262420 !important;
-  border: 1px solid #443e37 !important;
-  border-radius: 12px !important;
-  padding: 12px 14px !important;
-  align-items: center !important;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62) !important;
-}
-.m-claude-icon {
-  background: transparent !important;
-  color: #d97757 !important;
-  width: 28px;
-  height: 28px;
-  flex: 0 0 28px !important;
-}
-.claude-upgrade-pill {
-  flex: 0 0 auto;
-  padding: 5px 10px;
-  border-radius: 8px;
-  border: 1px solid rgba(217, 119, 87, 0.55);
-  background: rgba(217, 119, 87, 0.14);
-  color: #f3b59d;
-  font-size: 11.5px;
-  font-weight: 700;
-}
 
 /* Authentic AI Thinking Log (matching uploaded screenshot pixel-for-pixel) */
-.ai-think-head {
-  font-size: 13.5px !important;
-  color: #a1a1aa !important;
-  font-weight: 500;
-}
-.ai-think-box {
-  background: #141416 !important;
-  border: 1px solid rgba(255, 255, 255, 0.11) !important;
-  border-radius: 14px !important;
-}
-.ai-think-row {
-  padding: 11px 15px !important;
-  font-size: 13.5px !important;
-  color: #9ca3af !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-}
-.ai-think-row strong {
-  color: #f9fafb !important;
-  font-weight: 500 !important;
-}
 
 /* Authentic Google Lens 4-Corner Rounded Brackets */
 .n-lens-box {
@@ -3340,62 +2794,8 @@ body.n-light-flash, body.n-light-flash #app {
 }
 
 /* Authentic IG Stories Gradient Avatar & Active Progress */
-.ig-av-ring {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  padding: 2px;
-  background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.ig-av-inner {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: #18181b;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.n-ig-seg.active::after {
-  content: "";
-  display: block;
-  height: 100%;
-  width: 100%;
-  background: #ffffff;
-  transform-origin: left;
-  animation: igSegFill 6.8s linear forwards;
-}
-@keyframes igSegFill {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
-}
 
 /* Authentic Taiwan E-Invoice Card */
-.n-invoice-card {
-  padding: 0 !important;
-  overflow: hidden;
-  border-radius: 16px !important;
-}
-.inv-head {
-  background: #0d9488;
-  color: #ffffff;
-  padding: 11px 16px;
-  font-size: 14px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.inv-body {
-  padding: 16px 20px 18px;
-  background: #ffffff;
-}
 
 /* Authentic Shopee-Orange Shake-to-Shop */
 .ad-shop-screen {
@@ -3403,11 +2803,6 @@ body.n-light-flash, body.n-light-flash #app {
 }
 
 /* Authentic Google Maps Emerald Nav */
-.n-gmaps {
-  background: #137333 !important;
-  border-radius: 16px !important;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5) !important;
-}
 
 /* Authentic iOS Low Battery Status Pill */
 .m-battery {
@@ -3422,15 +2817,6 @@ body.n-light-flash, body.n-light-flash #app {
 }
 
 /* Authentic iOS Calculator 4x4 */
-.n-calc-sheet {
-  border-radius: 22px 22px 0 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
-}
-.n-calc-k {
-  height: 48px !important;
-  font-size: 20px !important;
-  font-weight: 500 !important;
-}
 
 /* Authentic YouTube Ad Scrubber & Badge */
 .yt-yellow-tag {
@@ -3527,136 +2913,4 @@ body.n-light-flash, body.n-light-flash #app {
 }
 
 /* Authentic status.claude.com Outage Page */
-.cs-screen {
-  background: #faf9f5;
-  color: #141413;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  padding: max(18px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
-  overflow-y: auto;
-  touch-action: pan-y;
-}
-.cs-wrap {
-  width: 100%;
-  max-width: 420px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  text-align: left;
-}
-.cs-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 4px 0 6px;
-}
-.cs-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 18px;
-  font-weight: 700;
-  color: #141413;
-  letter-spacing: -0.02em;
-}
-.cs-sub-pill {
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: #4b5563;
-  background: #efede6;
-  border: 1px solid #dbd7cb;
-  padding: 6px 10px;
-  border-radius: 6px;
-}
-.cs-banner {
-  padding: 14px 16px;
-  border-radius: 8px;
-  background: #d93025;
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  transition: background 0.25s ease;
-}
-.cs-banner.is-ok {
-  background: #16a34a;
-}
-.cs-incident {
-  background: #ffffff;
-  border: 1px solid #e5e2d9;
-  border-top: 3px solid #d93025;
-  border-radius: 8px;
-  padding: 12px 14px;
-}
-.cs-inc-title {
-  font-size: 14.5px;
-  font-weight: 700;
-  color: #d93025;
-  margin-bottom: 6px;
-}
-.cs-inc-body {
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: #374151;
-}
-.cs-inc-time {
-  font-size: 11px;
-  color: #9ca3af;
-  margin-top: 6px;
-}
-.cs-components {
-  background: #ffffff;
-  border: 1px solid #e5e2d9;
-  border-radius: 8px;
-  overflow: hidden;
-}
-.cs-row {
-  padding: 11px 14px;
-  border-top: 1px solid #efede6;
-}
-.cs-row:first-child { border-top: none; }
-.cs-row-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 6px;
-}
-.cs-row-name {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #141413;
-}
-.cs-row-state {
-  font-size: 12px;
-  font-weight: 700;
-}
-.cs-row-state.red { color: #d93025; }
-.cs-row-state.amber { color: #d97706; }
-.cs-row-state.green { color: #16a34a; }
-.cs-bars {
-  display: flex;
-  gap: 2.5px;
-  height: 22px;
-}
-.cs-bar {
-  flex: 1;
-  border-radius: 1.5px;
-  background: #22c55e;
-}
-.cs-bar.amber { background: #f59e0b; }
-.cs-bar.red { background: #ef4444; }
-.cs-refresh-btn {
-  width: 100%;
-  height: 44px;
-  border-radius: 8px;
-  border: 1px solid #d97757;
-  background: #d97757;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
+
