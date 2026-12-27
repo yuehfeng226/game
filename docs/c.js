@@ -15,6 +15,14 @@
 
   var TIER_LABELS = { 1: "簡單", 2: "普通", 3: "困難" };
 
+  // Easy rounds get more pranks and few buffs; hard rounds get fewer pranks and a bit more help.
+  // gap = ms between interval (visual) effects; mid = number of bigger mid-game events.
+  var TIER_FX = {
+    1: { quiet: 0.06, openBuff: 0.05, midBuff: 0.08, mid: [3, 4], gap: [2600, 4200] },
+    2: { quiet: 0.12, openBuff: 0.10, midBuff: 0.14, mid: [2, 3], gap: [3200, 5200] },
+    3: { quiet: 0.20, openBuff: 0.15, midBuff: 0.20, mid: [1, 3], gap: [4200, 6800] }
+  };
+
   var CANVAS_W = 540;
   var CANVAS_H = 960;
   var GRID_X = 18;
@@ -249,6 +257,7 @@
 
   var tierNum = entry.t || 2;
   var tierLabel = TIER_LABELS[tierNum] || "普通";
+  var fxOdds = TIER_FX[tierNum] || TIER_FX[2];
   document.title = "視覺挑戰｜" + tierLabel;
 
   var STORAGE_KEY = "g3_done_" + routeKey;
@@ -327,7 +336,7 @@
     goldHintShown: false,
     usedFx: {},
     midFxCount: 0,
-    maxMidFx: 2 + Math.floor(Math.random() * 3), // 2~4 mid events
+    maxMidFx: fxOdds.mid[0] + Math.floor(Math.random() * (fxOdds.mid[1] - fxOdds.mid[0] + 1)),
     nextScratchTrigger: 0.10 + Math.random() * 0.08,
     focusFxDone: false,
     submitPranksUsed: 0,
@@ -2565,8 +2574,8 @@
   function triggerOpeningEvent() {
     if (state.finished || state.blockingFx) return;
     var roll = Math.random();
-    if (roll < 0.16) return; // lucky quiet start
-    if (roll < 0.34) {
+    if (roll < fxOdds.quiet) return;
+    if (roll < fxOdds.quiet + fxOdds.openBuff) {
       pickOne([fxBuffMegaCoin, fxBuffShield])();
       return;
     }
@@ -2591,10 +2600,15 @@
     if (state.finished || state.blockingFx) return;
     state.midFxCount++;
 
-    // ~28% chance for a Lucky Buff!
-    if (Math.random() < 0.28) {
-      var buffs = [fxBuffBomb, fxBuffXray, fxBuffFreeze, fxBuffMegaCoin, fxBuffShield];
-      pickOne(buffs)();
+    if (Math.random() < fxOdds.midBuff) {
+      // Bomb and X-ray nearly solve the card, so they are the rarest.
+      pickWeighted([
+        { weight: 3, fn: fxBuffShield },
+        { weight: 3, fn: fxBuffFreeze },
+        { weight: 2, fn: fxBuffMegaCoin },
+        { weight: 1, fn: fxBuffBomb },
+        { weight: 1, fn: fxBuffXray }
+      ]).fn();
       return;
     }
 
@@ -2987,7 +3001,7 @@
       if (!state.finished && !state.blockingFx) {
         pickWeighted(MICRO_FX_POOL).fn();
       }
-      scheduleNextMicroFx(2400 + Math.random() * 2000);
+      scheduleNextMicroFx(fxOdds.gap[0] + Math.random() * (fxOdds.gap[1] - fxOdds.gap[0]));
     }, delayMs);
   }
 
