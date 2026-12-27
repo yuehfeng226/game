@@ -1320,22 +1320,16 @@ html, body {
   will-change: transform;
   animation: danmakuFly linear forwards;
 }
+.m-danmaku.is-hot {
+  padding: 0 6px;
+  border: 1.5px solid currentColor;
+  border-radius: 6px;
+  font-size: 1.12em;
+}
 @keyframes danmakuFly {
   from { transform: translateX(0); }
   to   { transform: translateX(-165vw); }
 }
-
-/* Peeking status above input dock */
-
-/* Fake iOS Dynamic Island / Capsule Pill (AirPods, 2G, Leaderboard) */
-
-/* Fake Screenshot Flash + Corner Thumb */
-
-/* Fake Side Volume Slider */
-
-/* 31. Fake Apple MagSafe Charging Ring */
-
-/* 32. Fake Claude Weekly Limit Toast */
 
 /* 33. Fake iPhone Incoming Call ("阿母") */
 .mom-call {
@@ -1468,10 +1462,6 @@ html, body {
   -webkit-backdrop-filter: blur(7px) saturate(1.2);
   transition: opacity 0.2s ease;
 }
-
-/* 5. Dynamic Island (Live Activity) */
-
-/* 6. Accidental iOS Control Center Pull-down */
 
 /* 7. Floating Poppable Soap Bubbles */
 .p-bubble {
@@ -1624,12 +1614,6 @@ html, body {
   box-shadow: 0 0 10px #ffffff;
   border-radius: 4px;
 }
-
-/* 3. Whack-a-Mole Grid */
-
-/* 4. Tap 1 to 5 in Order */
-
-/* 5. Rotate to Upright */
 
 /* 6. Pump Balloon */
 .mg-balloon-stage {
@@ -1797,17 +1781,9 @@ html, body {
   border-radius: 10px;
 }
 
-/* Fake AI Thinking / Tool-Call Log growing UPWARD from above input box */
-
-/* Fake iOS Face ID Scan Fail */
-
-/* Floating Group Chat Spam Overlay */
-
 /* ========================================================
    20 ULTRA-MODERN 2026 MOBILE DISTRACTIONS
    ======================================================== */
-
-/* 1. Apple Intelligence 4-edge rainbow glow */
 
 /* 2. AI Content Policy Blur Box */
 .n-policy-overlay {
@@ -1838,14 +1814,6 @@ html, body {
   cursor: pointer;
 }
 
-/* 3. Context Compacting Banner */
-
-/* 5. iCloud Photo Sync Ring */
-
-/* 6. IG Stories Progress Bar */
-
-/* 9. Google Meet / Teams Mic-On Red Alert */
-
 /* 11. Fake Apple Pay Sheet */
 
 .n-pay-card {
@@ -1862,14 +1830,6 @@ html, body {
   text-align: left;
   cursor: pointer;
 }
-
-/* 12. Taiwan E-Invoice Barcode */
-
-/* 14. Google Maps Green Nav Bar */
-
-/* 16. iOS NameDrop Liquid Top Glow */
-
-/* 17. Fake Split-Screen Calculator */
 
 /* 18. Google Lens Scan Box */
 .n-lens-box {
@@ -1896,8 +1856,6 @@ html, body {
   font-weight: 700;
 }
 
-/* 19. Theme Flicker */
-
 /* 20. iMessage White-Outline Sticker Slap */
 .n-sticker {
   position: absolute;
@@ -1916,8 +1874,6 @@ html, body {
 /* ========================================================
    PHOTOREALISTIC OS / BRAND UI REPLICAS (iOS 18 / Google / AI / Meta)
    ======================================================== */
-
-/* Authentic iOS 18 Glass Notification Banner (LINE / Threads / OTP / Find My / Uber Eats / AirDrop) */
 
 /* Authentic iOS UIAlertController (270px crisp frosted white) */
 .ios-dialog {
@@ -1947,10 +1903,6 @@ html, body {
 }
 .ios-btn.is-bold { font-weight: 600 !important; }
 .ios-btn.is-danger { color: #ff3b30 !important; }
-
-/* Authentic iOS AirDrop Sheet */
-
-/* Authentic iOS MagSafe Ring (SVG sweeping arc) */
 
 /* Authentic iOS 18 Full-Screen Incoming Call Poster */
 .mom-call {
@@ -1992,22 +1944,6 @@ html, body {
   cursor: pointer;
 }
 
-/* Authentic iOS 18 Control Center (connectivity squircle + media + vertical sliders) */
-
-/* Authentic iOS 18 Dynamic Island Morph */
-
-/* Authentic iOS AirPods Banner */
-
-/* Authentic iOS Left-Edge Volume HUD */
-
-/* Authentic Apple Intelligence 4-Edge Rainbow Halo */
-
-/* Authentic Apple Pay Bottom Sheet */
-
-/* Authentic Claude Warm Charcoal Rate-Limit Toast */
-
-/* Authentic AI Thinking Log (matching uploaded screenshot pixel-for-pixel) */
-
 /* Authentic Google Lens 4-Corner Rounded Brackets */
 .n-lens-box {
   border: none !important;
@@ -2035,20 +1971,10 @@ html, body {
   animation: livePulse 1s infinite ease-in-out;
 }
 
-/* Authentic IG Stories Gradient Avatar & Active Progress */
-
-/* Authentic Taiwan E-Invoice Card */
-
 /* Authentic Shopee-Orange Shake-to-Shop */
 .ad-shop-screen {
   background: linear-gradient(165deg, #ee4d2d 0%, #ff6533 55%, #d73211 100%) !important;
 }
-
-/* Authentic Google Maps Emerald Nav */
-
-/* Authentic iOS Low Battery Status Pill */
-
-/* Authentic iOS Calculator 4x4 */
 
 /* Authentic YouTube Ad Scrubber & Badge */
 .yt-yellow-tag {
@@ -2143,8 +2069,6 @@ html, body {
   font-weight: 700;
   text-align: center;
 }
-
-/* Authentic status.claude.com Outage Page */
 
 /* =====================================================================
    iOS 26 SYSTEM UI — banner, Dynamic Island, Control Center, HUDs, sheets
