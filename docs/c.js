@@ -2427,16 +2427,11 @@
   /* =====================================================================
      11D. MODERN MOBILE DISTRACTIONS
      ===================================================================== */
-  // 1. Apple Intelligence Siri: rainbow edge glow + screen squeeze
+  // 1. iOS 27 Siri: a dark Liquid Glass orb drops out of the Dynamic Island, listens, thinks, then retracts.
   function nAppleIntel() {
-    var glow = document.createElement("div");
-    glow.className = "n-ai-glow";
-    glow.innerHTML = '<i></i><span><i></i></span>';
-    fxRoot.appendChild(glow);
-    appEl.classList.add("n-siri-squeeze");
-    addTimeout(function () { appEl.classList.remove("n-siri-squeeze"); }, 700);
-    addTimeout(function () { glow.classList.add("is-out"); }, 3400);
-    addTimeout(function () { if (glow.parentNode) glow.remove(); }, 3900);
+    var el = showIsland("siri",
+      '<div class="siri-wave"><i></i><i></i><i></i><i></i><i></i></div><div class="siri-think"></div>', 3800);
+    addTimeout(function () { if (el.parentNode) el.classList.add("is-thinking"); }, 2300);
   }
 
   // 2. AI Content Policy Blur Box
@@ -2718,7 +2713,7 @@
   function mBattery() {
     var el = document.createElement("div");
     el.className = "m-battery";
-    el.innerHTML = '<span class="m-battery-body"><span class="m-battery-level"></span><b>1</b></span><span class="m-battery-cap"></span>';
+    el.innerHTML = '<span class="m-battery-body"><span class="m-battery-level"></span><b>1</b></span>';
     addCardMicroEl(el, 7500);
   }
 

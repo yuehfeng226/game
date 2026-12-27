@@ -2071,14 +2071,14 @@ html, body {
 }
 
 /* =====================================================================
-   iOS 26 SYSTEM UI — banner, Dynamic Island, Control Center, HUDs, sheets
+   iOS 27 SYSTEM UI — banner, Dynamic Island, Control Center, HUDs, sheets
    One source of truth for every Apple-style effect; sizes follow iOS points.
    ===================================================================== */
 :root {
   --ios-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
   --ios-spring: cubic-bezier(0.32, 1.25, 0.55, 1);
   --ios-glass: rgba(38, 38, 40, 0.56);
-  --ios-glass-edge: inset 0 0.5px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+  --ios-glass-edge: inset 0 1px 0.5px rgba(255, 255, 255, 0.55), inset 0 0 0 0.5px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
   --ios-secondary: rgba(235, 235, 245, 0.6);
 }
 
@@ -2105,8 +2105,9 @@ html, body {
   pointer-events: auto;
   z-index: 40;
   opacity: 0;
-  transform: translateY(calc(-100% - 24px)) scale(0.96);
-  transition: transform 0.55s var(--ios-spring), opacity 0.2s ease;
+  transform: translate(-28px, -40px) scale(0.3);
+  transform-origin: 0 0;
+  transition: transform 0.62s cubic-bezier(0.3, 1.45, 0.5, 1), opacity 0.2s ease;
 }
 .ios-notif.is-visible { opacity: 1; transform: none; }
 .ios-app-icon { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 9px; overflow: hidden; }
@@ -2145,7 +2146,7 @@ html, body {
   opacity: 0;
   transform: translateX(-50%);
   transition: width 0.5s var(--ios-spring), height 0.5s var(--ios-spring), border-radius 0.5s var(--ios-spring),
-    padding 0.5s var(--ios-spring), opacity 0.15s linear 0.35s;
+    padding 0.5s var(--ios-spring), top 0.55s var(--ios-spring), background 0.3s ease, opacity 0.15s linear 0.35s;
 }
 .di.is-open { opacity: 1; transition-delay: 0s; }
 .di > * { opacity: 0; transition: opacity 0.15s ease; }
@@ -2189,25 +2190,33 @@ html, body {
   80% { transform: translateX(calc(-50% + 3px)); }
 }
 
-/* ---------- Siri / Apple Intelligence edge glow ---------- */
-@property --ai-angle { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
-.n-ai-glow { position: fixed; inset: 0; z-index: 60; pointer-events: none; animation: aiSpin 2.4s linear infinite, aiIn 0.45s ease-out; transition: opacity 0.45s ease; }
-.n-ai-glow.is-out { opacity: 0; }
-.n-ai-glow i {
-  position: absolute;
-  inset: 0;
-  padding: 4px;
-  background: conic-gradient(from var(--ai-angle), #bc82f3, #f5b9ea, #8d9fff, #ff6778, #ffba71, #c686ff, #bc82f3);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+/* ---------- iOS 27 Siri orb (drops out of the Dynamic Island) ---------- */
+.di-siri { justify-content: center; }
+.di-siri.is-open {
+  top: calc(env(safe-area-inset-top, 0px) + 64px);
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: rgba(18, 18, 22, 0.78);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: var(--ios-glass-edge), 0 0 0 1px rgba(255, 160, 210, 0.18), 0 0 28px rgba(140, 120, 255, 0.35), 0 12px 30px rgba(0, 0, 0, 0.4);
+  animation: siriPulse 1.4s ease-in-out 0.5s infinite;
 }
-.n-ai-glow span { position: absolute; inset: 0; filter: blur(18px); opacity: 0.9; }
-.n-ai-glow span i { padding: 22px; }
-#app.n-siri-squeeze { animation: siriSqueeze 0.7s ease; }
-@keyframes aiSpin { to { --ai-angle: 360deg; } }
-@keyframes aiIn { from { opacity: 0; } }
-@keyframes siriSqueeze { 40% { transform: scale(0.985); filter: brightness(1.08); } }
+.di-siri.is-open.is-thinking { width: 56px; height: 56px; animation: none; }
+.siri-wave { display: flex; align-items: center; gap: 4px; height: 34px; }
+.siri-wave i { width: 5px; height: 100%; border-radius: 3px; animation: siriWave 0.8s ease-in-out infinite; }
+.siri-wave i:nth-child(1) { background: #f7a8c8; animation-delay: 0.1s; }
+.siri-wave i:nth-child(2) { background: #8f7cf7; animation-delay: 0.3s; }
+.siri-wave i:nth-child(3) { background: #4f7df0; }
+.siri-wave i:nth-child(4) { background: #c08cf2; animation-delay: 0.25s; }
+.siri-wave i:nth-child(5) { background: #ffb27a; animation-delay: 0.05s; }
+.siri-think { display: none; width: 26px; height: 26px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 25%, #fff); -webkit-mask: radial-gradient(circle, transparent 9px, #000 10px); mask: radial-gradient(circle, transparent 9px, #000 10px); animation: siriSpin 0.8s linear infinite; }
+.di-siri.is-thinking .siri-wave { display: none; }
+.di-siri.is-thinking .siri-think { display: block; }
+@keyframes siriPulse { 50% { transform: translateX(-50%) scale(1.05); } }
+@keyframes siriWave { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+@keyframes siriSpin { to { transform: rotate(360deg); } }
 
 /* ---------- NameDrop liquid glow from the top edge ---------- */
 .n-namedrop {
@@ -2231,12 +2240,11 @@ html, body {
   100% { transform: translate(-50%, -62%) scale(0.3); opacity: 0; }
 }
 
-/* ---------- Status-bar style low battery ---------- */
+/* ---------- Status-bar low battery (iOS 27 solid capsule) ---------- */
 .m-battery { position: absolute; top: 12px; right: 14px; display: flex; align-items: center; gap: 1.5px; z-index: 8; pointer-events: none; animation: battBlink 1.6s ease-in-out infinite; }
-.m-battery-body { position: relative; box-sizing: border-box; width: 52px; height: 24px; border-radius: 7px; border: 1.8px solid rgba(255, 255, 255, 0.5); background: rgba(0, 0, 0, 0.3); display: flex; align-items: center; justify-content: center; }
-.m-battery-level { position: absolute; left: 2.5px; top: 2.5px; bottom: 2.5px; width: 4px; border-radius: 2px; background: #ff3b30; }
+.m-battery-body { position: relative; box-sizing: border-box; width: 52px; height: 24px; border-radius: 12px; overflow: hidden; background: rgba(0, 0, 0, 0.78); display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
+.m-battery-level { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #ff3b30; }
 .m-battery-body b { position: relative; font: 700 15px/1 var(--ios-font); color: #fff; }
-.m-battery-cap { width: 3px; height: 8px; border-radius: 0 1.5px 1.5px 0; background: rgba(255, 255, 255, 0.5); }
 @keyframes battBlink { 50% { opacity: 0.45; } }
 
 /* ---------- Screenshot flash + thumbnail ---------- */
