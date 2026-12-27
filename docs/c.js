@@ -324,6 +324,9 @@
     finished: false,
     startPerf: 0,
     frozenMs: 0,
+    wrongCount: 0,
+    lastWrong: "",
+    lastScratchAt: 0,
     freezeUntil: 0,
     brushRadius: profile.brushRadius,
     scrapeAlpha: profile.scrapeAlpha,
@@ -569,6 +572,7 @@
     var radius = state.brushRadius;
     var alpha = state.scrapeAlpha;
     var alreadySilverCleared = markGrid(x1, y1, radius);
+    state.lastScratchAt = performance.now();
 
     eraseSegment(silverCtx, x0, y0, x1, y1, radius, alpha);
 
@@ -2768,14 +2772,27 @@
   }
 
   // 10. 熱鬧吐槽彈幕（多條連發！）
-  function mDanmaku() {
-    var count = 5 + Math.floor(Math.random() * 3);
+  // Lines about what the player is actually doing land better than random ones.
+  function danmakuContextLines() {
+    var lines = [];
+    var sec = Math.floor(getElapsedMs() / 1000);
+    var ratio = state.silverClearedCount / (GRID_X * GRID_Y);
+    if (sec >= 25) lines.push("已經 " + sec + " 秒了喔...", "計時器表示：我累了");
+    if (ratio < 0.08) lines.push("你倒是刮啊 😂", "銀漆完好如初");
+    else if (ratio > 0.55) lines.push("都刮成這樣了還猜不出來？", "答案就在你眼前啊！！");
+    if (state.lastScratchAt && performance.now() - state.lastScratchAt > 6000) lines.push("人呢？？", "是不是偷問隔壁了 👀");
+    if (state.wrongCount > 0) lines.push("猜錯 " + state.wrongCount + " 次了 🤡", "「" + state.lastWrong + "」那個真的笑死");
+    return lines;
+  }
+
+  function spawnDanmaku(pick, count, gapMs) {
     for (var i = 0; i < count; i++) {
       (function (idx) {
         addTimeout(function () {
+          var line = pick();
           var el = document.createElement("div");
-          el.className = "m-danmaku";
-          el.textContent = pickOne(DANMAKU_LINES);
+          el.className = "m-danmaku" + (line.hot ? " is-hot" : "");
+          el.textContent = line.text;
           el.style.top = (10 + ((idx * 11 + Math.floor(Math.random() * 8)) % 62)) + "vh";
           el.style.fontSize = (15 + Math.floor(Math.random() * 8)) + "px";
           el.style.color = pickOne(DANMAKU_COLORS);
@@ -2783,9 +2800,26 @@
           el.style.animationDuration = dur + "s";
           fxRoot.appendChild(el);
           setTimeout(function () { if (el.parentNode) el.remove(); }, dur * 1000 + 200);
-        }, idx * 380);
+        }, idx * gapMs);
       })(i);
     }
+  }
+
+  function mDanmaku() {
+    var ctx = danmakuContextLines();
+    spawnDanmaku(function () {
+      // About half the lines react to the player whenever there is something to react to.
+      if (ctx.length && Math.random() < 0.5) return { text: pickOne(ctx), hot: true };
+      return { text: pickOne(DANMAKU_LINES) };
+    }, 5 + Math.floor(Math.random() * 3), 380);
+  }
+
+  function danmakuWrongBurst() {
+    var rest = ["哈哈哈哈哈哈", "差一點點（才怪）", "🤡🤡🤡", "再給你一次機會", "笑到隔壁都聽到了"];
+    rest.sort(function () { return Math.random() - 0.5; });
+    var lines = ["「" + state.lastWrong + "」？？？"].concat(rest);
+    var i = 0;
+    spawnDanmaku(function () { return { text: lines[i++], hot: true }; }, 4, 200);
   }
 
   // 12. 螢幕錄影（Dynamic Island 紅點＋計時）
@@ -3021,6 +3055,9 @@
       answerInput.classList.add("is-wrong");
       if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
       showToast("❌ 猜錯了！再仔細刮刮看線索！", "warn", 1700);
+      state.wrongCount++;
+      state.lastWrong = raw.trim().slice(0, 8);
+      danmakuWrongBurst();
       setTimeout(function () { answerInput.classList.remove("is-wrong"); }, 400);
     }
   }
